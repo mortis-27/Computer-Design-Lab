@@ -1,0 +1,2115 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Verilog Diff Report</title><style>
+
+:root{--border:#d0d7de;--text:#1f2328;--muted:#656d76;--bg:#f6f8fa;--add:#dafbe1;--addln:#aceebb;--del:#ffebe9;--delln:#ffcecb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1180px;margin:0 auto;padding:24px}h1{margin:0 0 8px;font-size:28px}.meta,.numbers{color:var(--muted)}.overview,.summary,.file{background:#fff;border:1px solid var(--border);border-radius:8px;margin-top:16px}.overview{padding:16px 18px}.overview ul{margin:8px 0 0;padding-left:22px}.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.stats span{border:1px solid var(--border);border-radius:999px;padding:4px 10px;background:#fff}.summary{overflow:hidden}.summary a{display:flex;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--border);color:var(--text);text-decoration:none;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}.summary a:first-child{border-top:0}.summary a:hover{background:#f6f8fa}.summary .numbers{margin-left:auto}.status{display:inline-block;min-width:68px;border-radius:999px;padding:2px 8px;text-align:center;color:#fff;font:12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.modified{background:#8250df}.added{background:#1a7f37}.deleted{background:#cf222e}.file{overflow:hidden}.file header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 14px;border-bottom:1px solid var(--border);background:#fff;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}table{width:100%;border-collapse:collapse;background:#fff;table-layout:fixed}td{padding:0;vertical-align:top;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:12px;line-height:20px;white-space:pre-wrap;overflow-wrap:anywhere}.ln{width:56px;color:var(--muted);text-align:right;padding:0 10px;border-right:1px solid var(--border);user-select:none}.code{padding-left:10px}.marker{display:inline-block;width:18px;color:var(--muted)}tr.insert td{background:var(--add)}tr.insert .ln{background:var(--addln)}tr.delete td{background:var(--del)}tr.delete .ln{background:var(--delln)}tr.hunk td{background:#f6f8fa;color:var(--muted);font-weight:600}.note{margin-top:8px;color:var(--muted)}
+
+</style></head><body><main>
+<h1>Verilog Diff Report</h1>
+<div class="meta">Generated at 2026-06-17 20:59:52. Patch file: /Users/houxuanyu/Desktop/final-report-assets/diff-report/diff.patch</div>
+<section class="overview"><h2>Comparisons</h2><ul>
+<li><strong>single-cycle</strong>: /Users/houxuanyu/Downloads/计算机设计实验/ComputerDesignLabs/CODExp/demo/sccpu_sim/source -> /Users/houxuanyu/Desktop/sccpu_riscv32_sim-main</li>
+<li><strong>pipeline</strong>: /Users/houxuanyu/Downloads/计算机设计实验/ComputerDesignLabs/CODExp/demo/plcpu_sim/source -> /Users/houxuanyu/Desktop/plcpu_riscv32_sim-main</li>
+</ul>
+<div class="stats"><span>21 changed Verilog files</span><span>+518 additions</span><span>-122 deletions</span></div>
+<div class="note">Only .v source files are included, so simulation outputs and temporary files are intentionally ignored.</div></section>
+<nav class="summary">
+<a href="#file-0"><span class="status modified">modified</span>single-cycle/EXT.v<span class="numbers">+1 -0</span></a>
+<a href="#file-1"><span class="status modified">modified</span>single-cycle/NPC.v<span class="numbers">+9 -1</span></a>
+<a href="#file-2"><span class="status modified">modified</span>single-cycle/PC.v<span class="numbers">+1 -2</span></a>
+<a href="#file-3"><span class="status modified">modified</span>single-cycle/RF.v<span class="numbers">+1 -1</span></a>
+<a href="#file-4"><span class="status modified">modified</span>single-cycle/SCCPU.v<span class="numbers">+1 -1</span></a>
+<a href="#file-5"><span class="status modified">modified</span>single-cycle/alu.v<span class="numbers">+10 -3</span></a>
+<a href="#file-6"><span class="status modified">modified</span>single-cycle/ctrl.v<span class="numbers">+41 -14</span></a>
+<a href="#file-7"><span class="status modified">modified</span>single-cycle/dm.v<span class="numbers">+1 -1</span></a>
+<a href="#file-8"><span class="status modified">modified</span>single-cycle/sccomp_tb.v<span class="numbers">+74 -2</span></a>
+<a href="#file-9"><span class="status modified">modified</span>pipeline/EXT.v<span class="numbers">+5 -0</span></a>
+<a href="#file-10"><span class="status modified">modified</span>pipeline/NPC.v<span class="numbers">+15 -2</span></a>
+<a href="#file-11"><span class="status modified">modified</span>pipeline/PC.v<span class="numbers">+4 -1</span></a>
+<a href="#file-12"><span class="status modified">modified</span>pipeline/PLCPU.v<span class="numbers">+82 -24</span></a>
+<a href="#file-13"><span class="status modified">modified</span>pipeline/RF.v<span class="numbers">+1 -1</span></a>
+<a href="#file-14"><span class="status modified">modified</span>pipeline/alu.v<span class="numbers">+26 -13</span></a>
+<a href="#file-15"><span class="status modified">modified</span>pipeline/ctrl.v<span class="numbers">+83 -43</span></a>
+<a href="#file-16"><span class="status modified">modified</span>pipeline/ctrl_encode_def.v<span class="numbers">+3 -0</span></a>
+<a href="#file-17"><span class="status modified">modified</span>pipeline/dm.v<span class="numbers">+1 -1</span></a>
+<a href="#file-18"><span class="status added">added</span>pipeline/hazard_handler.v<span class="numbers">+70 -0</span></a>
+<a href="#file-19"><span class="status modified">modified</span>pipeline/pl_reg.v<span class="numbers">+7 -5</span></a>
+<a href="#file-20"><span class="status modified">modified</span>pipeline/plcomp_tb.v<span class="numbers">+82 -7</span></a>
+</nav>
+<section class="file" id="file-0"><header><div><span class="status modified">modified</span> <strong>single-cycle/EXT.v</strong></div><div class="numbers">+1 -0</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -12,6 +12,7 @@</td></tr>
+<tr class="context"><td class="ln">12</td><td class="ln">12</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">13</td><td class="ln">13</td><td class="code"><span class="marker"> </span>always  @(*)
+</td></tr>
+<tr class="context"><td class="ln">14</td><td class="ln">14</td><td class="code"><span class="marker"> </span>	 case (EXTOp)
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">15</td><td class="code"><span class="marker">+</span>	 	`EXT_CTRL_ITYPE_SHAMT: immout &lt;= {7&#x27;b0, iimm[4:0]}; // 2^5 = 32
+</td></tr>
+<tr class="context"><td class="ln">15</td><td class="ln">16</td><td class="code"><span class="marker"> </span>		`EXT_CTRL_ITYPE:	immout &lt;= {{20{iimm[11]}}, iimm[11:0]};
+</td></tr>
+<tr class="context"><td class="ln">16</td><td class="ln">17</td><td class="code"><span class="marker"> </span>		`EXT_CTRL_STYPE:	immout &lt;= {{20{simm[11]}}, simm[11:0]};
+</td></tr>
+<tr class="context"><td class="ln">17</td><td class="ln">18</td><td class="code"><span class="marker"> </span>		`EXT_CTRL_BTYPE:    immout &lt;= {{19{bimm[11]}}, bimm[11:0], 1&#x27;b0};
+</td></tr>
+</tbody></table></section>
+<section class="file" id="file-1"><header><div><span class="status modified">modified</span> <strong>single-cycle/NPC.v</strong></div><div class="numbers">+9 -1</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -1,19 +1,27 @@</td></tr>
+<tr class="context"><td class="ln">1</td><td class="ln">1</td><td class="code"><span class="marker"> </span>`include &quot;ctrl_encode_def.v&quot;
+</td></tr>
+<tr class="context"><td class="ln">2</td><td class="ln">2</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="delete"><td class="ln">3</td><td class="ln"></td><td class="code"><span class="marker">-</span>module NPC( PC, NPCOp, IMM, NPC );  // next pc module
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">3</td><td class="code"><span class="marker">+</span>module NPC( PC, NPCOp, IMM, ALUout ,NPC );  // next pc module
+</td></tr>
+<tr class="context"><td class="ln">4</td><td class="ln">4</td><td class="code"><span class="marker"> </span>   input  [31:0] PC;        // pc
+</td></tr>
+<tr class="context"><td class="ln">5</td><td class="ln">5</td><td class="code"><span class="marker"> </span>   input  [2:0]  NPCOp;     // next pc operation
+</td></tr>
+<tr class="context"><td class="ln">6</td><td class="ln">6</td><td class="code"><span class="marker"> </span>   input  [31:0] IMM;       // immediate
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">7</td><td class="code"><span class="marker">+</span>   input  [31:0] ALUout;    // jalr 使用
+</td></tr>
+<tr class="context"><td class="ln">7</td><td class="ln">8</td><td class="code"><span class="marker"> </span>   output reg [31:0] NPC;   // next pc
+</td></tr>
+<tr class="context"><td class="ln">8</td><td class="ln">9</td><td class="code"><span class="marker"> </span>   
+</td></tr>
+<tr class="context"><td class="ln">9</td><td class="ln">10</td><td class="code"><span class="marker"> </span>   wire [31:0] PCPLUS4;
+</td></tr>
+<tr class="context"><td class="ln">10</td><td class="ln">11</td><td class="code"><span class="marker"> </span>   assign PCPLUS4 = PC + 4; // pc + 4
+</td></tr>
+<tr class="context"><td class="ln">11</td><td class="ln">12</td><td class="code"><span class="marker"> </span>   
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">13</td><td class="code"><span class="marker">+</span>   // NPC control signal
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">14</td><td class="code"><span class="marker">+</span>// `define NPC_PLUS4   3&#x27;b000
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">15</td><td class="code"><span class="marker">+</span>// `define NPC_BRANCH  3&#x27;b001
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">16</td><td class="code"><span class="marker">+</span>// `define NPC_JUMP    3&#x27;b010
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">17</td><td class="code"><span class="marker">+</span>// `define NPC_JALR    3&#x27;b100
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">18</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="context"><td class="ln">12</td><td class="ln">19</td><td class="code"><span class="marker"> </span>   always @(*) begin
+</td></tr>
+<tr class="context"><td class="ln">13</td><td class="ln">20</td><td class="code"><span class="marker"> </span>      case (NPCOp)
+</td></tr>
+<tr class="context"><td class="ln">14</td><td class="ln">21</td><td class="code"><span class="marker"> </span>          `NPC_PLUS4:  NPC = PCPLUS4;   // NPC computes addr
+</td></tr>
+<tr class="context"><td class="ln">15</td><td class="ln">22</td><td class="code"><span class="marker"> </span>          `NPC_BRANCH: NPC = PC+IMM;    //B type, NPC computes addr
+</td></tr>
+<tr class="context"><td class="ln">16</td><td class="ln">23</td><td class="code"><span class="marker"> </span>          `NPC_JUMP:   NPC = PC+IMM;    //J type, NPC computes addr
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">24</td><td class="code"><span class="marker">+</span>          `NPC_JALR:   NPC = ALUout;
+</td></tr>
+<tr class="context"><td class="ln">17</td><td class="ln">25</td><td class="code"><span class="marker"> </span>          default:     NPC = PCPLUS4;
+</td></tr>
+<tr class="context"><td class="ln">18</td><td class="ln">26</td><td class="code"><span class="marker"> </span>      endcase
+</td></tr>
+<tr class="context"><td class="ln">19</td><td class="ln">27</td><td class="code"><span class="marker"> </span>   end 
+</td></tr>
+</tbody></table></section>
+<section class="file" id="file-2"><header><div><span class="status modified">modified</span> <strong>single-cycle/PC.v</strong></div><div class="numbers">+1 -2</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -9,7 +9,6 @@</td></tr>
+<tr class="context"><td class="ln">9</td><td class="ln">9</td><td class="code"><span class="marker"> </span>        PC &lt;= 32&#x27;h0000_0000;
+</td></tr>
+<tr class="context"><td class="ln">10</td><td class="ln">10</td><td class="code"><span class="marker"> </span>     else 
+</td></tr>
+<tr class="context"><td class="ln">11</td><td class="ln">11</td><td class="code"><span class="marker"> </span>        PC &lt;= NPC;
+</td></tr>
+<tr class="delete"><td class="ln">12</td><td class="ln"></td><td class="code"><span class="marker">-</span>        $write(&quot;\n pc = %h: &quot;, PC);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">12</td><td class="code"><span class="marker">+</span>        if ($test$plusargs(&quot;TRACE&quot;)) $write(&quot;\n pc = %h: &quot;, PC);
+</td></tr>
+<tr class="context"><td class="ln">13</td><td class="ln">13</td><td class="code"><span class="marker"> </span>   end 
+</td></tr>
+<tr class="context"><td class="ln">14</td><td class="ln">14</td><td class="code"><span class="marker"> </span> endmodule
+</td></tr>
+<tr class="delete"><td class="ln">15</td><td class="ln"></td><td class="code"><span class="marker">-</span>
+</td></tr>
+</tbody></table></section>
+<section class="file" id="file-3"><header><div><span class="status modified">modified</span> <strong>single-cycle/RF.v</strong></div><div class="numbers">+1 -1</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -21,7 +21,7 @@</td></tr>
+<tr class="context"><td class="ln">21</td><td class="ln">21</td><td class="code"><span class="marker"> </span>        if (RFWr) begin
+</td></tr>
+<tr class="context"><td class="ln">22</td><td class="ln">22</td><td class="code"><span class="marker"> </span>          if(A3 != 5&#x27;b0) begin
+</td></tr>
+<tr class="context"><td class="ln">23</td><td class="ln">23</td><td class="code"><span class="marker"> </span>              rf[A3] &lt;= WD;
+</td></tr>
+<tr class="delete"><td class="ln">24</td><td class="ln"></td><td class="code"><span class="marker">-</span>              $write(&quot;x%d = %h  &quot;, A3, WD);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">24</td><td class="code"><span class="marker">+</span>              if ($test$plusargs(&quot;TRACE&quot;)) $write(&quot;x%d = %h  &quot;, A3, WD);
+</td></tr>
+<tr class="context"><td class="ln">25</td><td class="ln">25</td><td class="code"><span class="marker"> </span>          end
+</td></tr>
+<tr class="context"><td class="ln">26</td><td class="ln">26</td><td class="code"><span class="marker"> </span>        end
+</td></tr>
+<tr class="context"><td class="ln">27</td><td class="ln">27</td><td class="code"><span class="marker"> </span>      end
+</td></tr>
+</tbody></table></section>
+<section class="file" id="file-4"><header><div><span class="status modified">modified</span> <strong>single-cycle/SCCPU.v</strong></div><div class="numbers">+1 -1</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -71,7 +71,7 @@</td></tr>
+<tr class="context"><td class="ln">71</td><td class="ln">71</td><td class="code"><span class="marker"> </span>	);
+</td></tr>
+<tr class="context"><td class="ln">72</td><td class="ln">72</td><td class="code"><span class="marker"> </span> // instantiation of pc unit
+</td></tr>
+<tr class="context"><td class="ln">73</td><td class="ln">73</td><td class="code"><span class="marker"> </span>	PC  U_PC(.clk(clk), .rst(reset), .NPC(NPC), .PC(PC_out) );
+</td></tr>
+<tr class="delete"><td class="ln">74</td><td class="ln"></td><td class="code"><span class="marker">-</span>	NPC U_NPC(.PC(PC_out), .NPCOp(NPCOp), .IMM(immout), .NPC(NPC));
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">74</td><td class="code"><span class="marker">+</span>	NPC U_NPC(.PC(PC_out), .NPCOp(NPCOp), .IMM(immout), .ALUout(aluout), .NPC(NPC));
+</td></tr>
+<tr class="context"><td class="ln">75</td><td class="ln">75</td><td class="code"><span class="marker"> </span>	EXT U_EXT(
+</td></tr>
+<tr class="context"><td class="ln">76</td><td class="ln">76</td><td class="code"><span class="marker"> </span>		.iimm(iimm), .simm(simm), .bimm(bimm), .uimm(uimm), .jimm(jimm),
+</td></tr>
+<tr class="context"><td class="ln">77</td><td class="ln">77</td><td class="code"><span class="marker"> </span>		.EXTOp(EXTOp), .immout(immout)
+</td></tr>
+</tbody></table></section>
+<section class="file" id="file-5"><header><div><span class="status modified">modified</span> <strong>single-cycle/alu.v</strong></div><div class="numbers">+10 -3</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -12,7 +12,7 @@</td></tr>
+<tr class="context"><td class="ln">12</td><td class="ln">12</td><td class="code"><span class="marker"> </span>   always @( * ) begin
+</td></tr>
+<tr class="context"><td class="ln">13</td><td class="ln">13</td><td class="code"><span class="marker"> </span>      case ( ALUOp )
+</td></tr>
+<tr class="context"><td class="ln">14</td><td class="ln">14</td><td class="code"><span class="marker"> </span>      `ALUOp_lui:C=B;
+</td></tr>
+<tr class="delete"><td class="ln">15</td><td class="ln"></td><td class="code"><span class="marker">-</span>      `ALUOp_add:C=A+B;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">15</td><td class="code"><span class="marker">+</span>      `ALUOp_add:C=A+B; 
+</td></tr>
+<tr class="context"><td class="ln">16</td><td class="ln">16</td><td class="code"><span class="marker"> </span>      `ALUOp_sub:C=A-B;  //and beq
+</td></tr>
+<tr class="context"><td class="ln">17</td><td class="ln">17</td><td class="code"><span class="marker"> </span>      `ALUOp_xor:C=A^B;
+</td></tr>
+<tr class="context"><td class="ln">18</td><td class="ln">18</td><td class="code"><span class="marker"> </span>      `ALUOp_or:C=A|B;
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -20,11 +20,18 @@</td></tr>
+<tr class="context"><td class="ln">20</td><td class="ln">20</td><td class="code"><span class="marker"> </span>      `ALUOp_sll:C=A&lt;&lt;B;
+</td></tr>
+<tr class="context"><td class="ln">21</td><td class="ln">21</td><td class="code"><span class="marker"> </span>      `ALUOp_srl:C=A&gt;&gt;B;
+</td></tr>
+<tr class="context"><td class="ln">22</td><td class="ln">22</td><td class="code"><span class="marker"> </span>      `ALUOp_sra:C=A&gt;&gt;&gt;B;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">23</td><td class="code"><span class="marker">+</span>      //`ALUOp_beq: C = A - B; // Zero = 1 作为 branch flag, b系列指令C的取值和条件真值相反
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">24</td><td class="code"><span class="marker">+</span>      `ALUOp_bne: C = (A == B) ? 32&#x27;b1 : 32&#x27;b0; // 明确一点写明 32 位
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">25</td><td class="code"><span class="marker">+</span>      `ALUOp_blt: C = (A &gt;= B) ? 32&#x27;b1 : 32&#x27;b0;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">26</td><td class="code"><span class="marker">+</span>      `ALUOp_bge: C = (A &lt; B) ? 32&#x27;b1 : 32&#x27;b0;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">27</td><td class="code"><span class="marker">+</span>      `ALUOp_bltu: C = ($unsigned(A) &gt;= $unsigned(B)) ? 32&#x27;b1 : 32&#x27;b0;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">28</td><td class="code"><span class="marker">+</span>      `ALUOp_bgeu: C = ($unsigned(A) &lt; $unsigned(B)) ? 32&#x27;b1 : 32&#x27;b0;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">29</td><td class="code"><span class="marker">+</span>      `ALUOp_slt: C = ($signed(A) &lt; $signed(B)) ? 32&#x27;b1 : 32&#x27;b0;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">30</td><td class="code"><span class="marker">+</span>      `ALUOp_sltu: C = ($unsigned(A) &lt; $unsigned(B)) ? 32&#x27;b1 : 32&#x27;b0;
+</td></tr>
+<tr class="context"><td class="ln">23</td><td class="ln">31</td><td class="code"><span class="marker"> </span>      default: C=A;
+</td></tr>
+<tr class="context"><td class="ln">24</td><td class="ln">32</td><td class="code"><span class="marker"> </span>      endcase
+</td></tr>
+<tr class="context"><td class="ln">25</td><td class="ln">33</td><td class="code"><span class="marker"> </span>   end // end always
+</td></tr>
+<tr class="context"><td class="ln">26</td><td class="ln">34</td><td class="code"><span class="marker"> </span>   
+</td></tr>
+<tr class="context"><td class="ln">27</td><td class="ln">35</td><td class="code"><span class="marker"> </span>   assign Zero = (C == 32&#x27;b0);  
+</td></tr>
+<tr class="context"><td class="ln">28</td><td class="ln">36</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="delete"><td class="ln">29</td><td class="ln"></td><td class="code"><span class="marker">-</span>endmodule
+</td></tr>
+<tr class="delete"><td class="ln">30</td><td class="ln"></td><td class="code"><span class="marker">-</span>    
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">37</td><td class="code"><span class="marker">+</span>endmodule</td></tr>
+</tbody></table></section>
+<section class="file" id="file-6"><header><div><span class="status modified">modified</span> <strong>single-cycle/ctrl.v</strong></div><div class="numbers">+41 -14</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -34,6 +34,8 @@</td></tr>
+<tr class="context"><td class="ln">34</td><td class="ln">34</td><td class="code"><span class="marker"> </span>    wire i_sll  = rtype&amp; ~Funct7[6]&amp;~Funct7[5]&amp;~Funct7[4]&amp;~Funct7[3]&amp;~Funct7[2]&amp;~Funct7[1]&amp;~Funct7[0]&amp;~Funct3[2]&amp;~Funct3[1]&amp; Funct3[0]; // sll 0000000 001
+</td></tr>
+<tr class="context"><td class="ln">35</td><td class="ln">35</td><td class="code"><span class="marker"> </span>    wire i_srl  = rtype&amp; ~Funct7[6]&amp;~Funct7[5]&amp;~Funct7[4]&amp;~Funct7[3]&amp;~Funct7[2]&amp;~Funct7[1]&amp;~Funct7[0]&amp; Funct3[2]&amp;~Funct3[1]&amp; Funct3[0]; // srl 0000000 101
+</td></tr>
+<tr class="context"><td class="ln">36</td><td class="ln">36</td><td class="code"><span class="marker"> </span>    wire i_sra  = rtype&amp; ~Funct7[6]&amp; Funct7[5]&amp;~Funct7[4]&amp;~Funct7[3]&amp;~Funct7[2]&amp;~Funct7[1]&amp;~Funct7[0]&amp; Funct3[2]&amp;~Funct3[1]&amp; Funct3[0]; // sra 0100000 101
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">37</td><td class="code"><span class="marker">+</span>    wire i_slt = rtype&amp; ~Funct7[6] &amp; ~Funct7[5] &amp; ~Funct7[4] &amp; ~Funct7[3] &amp; ~Funct7[2] &amp; ~Funct7[1] &amp; ~Funct7[0] &amp; ~Funct3[2] &amp; Funct3[1] &amp; ~Funct3[0]; // slt 0000000 010
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">38</td><td class="code"><span class="marker">+</span>    wire i_sltu = rtype&amp; ~Funct7[6] &amp; ~Funct7[5] &amp; ~Funct7[4] &amp; ~Funct7[3] &amp; ~Funct7[2] &amp; ~Funct7[1] &amp; ~Funct7[0] &amp; ~Funct3[2] &amp; Funct3[1] &amp; Funct3[0]; // sltu 0000000 011
+</td></tr>
+<tr class="context"><td class="ln">37</td><td class="ln">39</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">38</td><td class="ln">40</td><td class="code"><span class="marker"> </span> // i format load 0000011
+</td></tr>
+<tr class="context"><td class="ln">39</td><td class="ln">41</td><td class="code"><span class="marker"> </span>    wire itype_l  = ~Op[6]&amp;~Op[5]&amp;~Op[4]&amp;~Op[3]&amp;~Op[2]&amp;Op[1]&amp;Op[0]; //0000011
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -42,6 +44,14 @@</td></tr>
+<tr class="context"><td class="ln">42</td><td class="ln">44</td><td class="code"><span class="marker"> </span>  // i format 0010011
+</td></tr>
+<tr class="context"><td class="ln">43</td><td class="ln">45</td><td class="code"><span class="marker"> </span>    wire itype_r  = ~Op[6]&amp;~Op[5]&amp;Op[4]&amp;~Op[3]&amp;~Op[2]&amp;Op[1]&amp;Op[0]; //0010011
+</td></tr>
+<tr class="context"><td class="ln">44</td><td class="ln">46</td><td class="code"><span class="marker"> </span>    wire i_addi  =  itype_r&amp; ~Funct3[2]&amp; ~Funct3[1]&amp; ~Funct3[0]; // addi 000
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">47</td><td class="code"><span class="marker">+</span>    wire i_andi = itype_r&amp; Funct3[2] &amp; Funct3[1] &amp; Funct3[0]; // andi 111
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">48</td><td class="code"><span class="marker">+</span>    wire i_ori = itype_r&amp; Funct3[2] &amp; Funct3[1] &amp; ~Funct3[0]; // ori 110
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">49</td><td class="code"><span class="marker">+</span>    wire i_xori = itype_r&amp; Funct3[2] &amp; ~Funct3[1] &amp; ~Funct3[0];// xori 100
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">50</td><td class="code"><span class="marker">+</span>    wire i_srli = itype_r&amp; ~Funct7[6] &amp; ~Funct7[5] &amp; ~Funct7[4] &amp; ~Funct7[3] &amp; ~Funct7[2] &amp; ~Funct7[1] &amp; ~Funct7[0] &amp; Funct3[2] &amp; ~Funct3[1] &amp; Funct3[0];// srli 0000000 101
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">51</td><td class="code"><span class="marker">+</span>    wire i_srai = itype_r&amp; ~Funct7[6] &amp; Funct7[5] &amp; ~Funct7[4] &amp; ~Funct7[3] &amp; ~Funct7[2] &amp; ~Funct7[1] &amp; ~Funct7[0] &amp; Funct3[2] &amp; ~Funct3[1] &amp; Funct3[0];// srai 0100000 101
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">52</td><td class="code"><span class="marker">+</span>    wire i_slli = itype_r&amp; ~Funct7[6] &amp; ~Funct7[5] &amp; ~Funct7[4] &amp; ~Funct7[3] &amp; ~Funct7[2] &amp; ~Funct7[1] &amp; ~Funct7[0] &amp; ~Funct3[2] &amp; ~Funct3[1] &amp; Funct3[0];// slli 0000000 001
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">53</td><td class="code"><span class="marker">+</span>    wire i_slti = itype_r&amp; ~Funct3[2] &amp; Funct3[1] &amp; ~Funct3[0];// slti 010
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">54</td><td class="code"><span class="marker">+</span>    wire i_sltui = itype_r&amp; ~Funct3[2] &amp; Funct3[1] &amp; Funct3[0];// sltui 011
+</td></tr>
+<tr class="context"><td class="ln">45</td><td class="ln">55</td><td class="code"><span class="marker"> </span>    	
+</td></tr>
+<tr class="context"><td class="ln">46</td><td class="ln">56</td><td class="code"><span class="marker"> </span>  // s format 0100011
+</td></tr>
+<tr class="context"><td class="ln">47</td><td class="ln">57</td><td class="code"><span class="marker"> </span>    wire stype  = ~Op[6]&amp;Op[5]&amp;~Op[4]&amp;~Op[3]&amp;~Op[2]&amp;Op[1]&amp;Op[0]; //0100011
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -50,14 +60,21 @@</td></tr>
+<tr class="context"><td class="ln">50</td><td class="ln">60</td><td class="code"><span class="marker"> </span>  // sb format 1100011
+</td></tr>
+<tr class="context"><td class="ln">51</td><td class="ln">61</td><td class="code"><span class="marker"> </span>    wire sbtype  = Op[6]&amp;Op[5]&amp;~Op[4]&amp;~Op[3]&amp;~Op[2]&amp;Op[1]&amp;Op[0];//1100011
+</td></tr>
+<tr class="context"><td class="ln">52</td><td class="ln">62</td><td class="code"><span class="marker"> </span>    wire i_beq  = sbtype&amp; ~Funct3[2]&amp; ~Funct3[1]&amp;~Funct3[0]; // beq 000
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">63</td><td class="code"><span class="marker">+</span>    wire i_bne = sbtype&amp; ~Funct3[2] &amp; ~Funct3[1] &amp; Funct3[0];// bne 001
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">64</td><td class="code"><span class="marker">+</span>    wire i_blt = sbtype&amp; Funct3[2] &amp; ~Funct3[1] &amp; ~Funct3[0];// blt 100
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">65</td><td class="code"><span class="marker">+</span>    wire i_bge = sbtype&amp; Funct3[2] &amp; ~Funct3[1] &amp; Funct3[0];// bge 101
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">66</td><td class="code"><span class="marker">+</span>    wire i_bltu = sbtype&amp; Funct3[2] &amp; Funct3[1] &amp; ~Funct3[0];// bltu 110
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">67</td><td class="code"><span class="marker">+</span>    wire i_bgeu = sbtype&amp; Funct3[2] &amp; Funct3[1] &amp; Funct3[0];// bgeu 111
+</td></tr>
+<tr class="context"><td class="ln">53</td><td class="ln">68</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="delete"><td class="ln">54</td><td class="ln"></td><td class="code"><span class="marker">-</span>  // j format
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">69</td><td class="code"><span class="marker">+</span>  // j format 1101111
+</td></tr>
+<tr class="context"><td class="ln">55</td><td class="ln">70</td><td class="code"><span class="marker"> </span>    wire i_jal  = Op[6]&amp; Op[5]&amp;~Op[4]&amp; Op[3]&amp; Op[2]&amp; Op[1]&amp; Op[0];  // jal 1101111
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">71</td><td class="code"><span class="marker">+</span>    // jalr 1100111 000
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">72</td><td class="code"><span class="marker">+</span>    wire i_jalr = Op[6] &amp; Op[5] &amp; ~Op[4] &amp; ~Op[3] &amp; Op[2] &amp; Op[1] &amp; Op[0] &amp; ~Funct3[2] &amp; ~Funct3[1] &amp; ~Funct3[0];
+</td></tr>
+<tr class="context"><td class="ln">56</td><td class="ln">73</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">57</td><td class="ln">74</td><td class="code"><span class="marker"> </span>  // generate control signals
+</td></tr>
+<tr class="delete"><td class="ln">58</td><td class="ln"></td><td class="code"><span class="marker">-</span>  assign RegWrite   = rtype | itype_r | LUI | itype_l; // register write
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">75</td><td class="code"><span class="marker">+</span>  assign RegWrite   = rtype | itype_r | LUI | itype_l | i_jal | i_jalr; // register write
+</td></tr>
+<tr class="context"><td class="ln">59</td><td class="ln">76</td><td class="code"><span class="marker"> </span>  assign MemWrite   = stype;                           // memory write
+</td></tr>
+<tr class="delete"><td class="ln">60</td><td class="ln"></td><td class="code"><span class="marker">-</span>  assign ALUSrc     = itype_r | LUI | itype_l | stype;   // ALU B is from instruction immediate
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">77</td><td class="code"><span class="marker">+</span>  assign ALUSrc     = itype_r | LUI | itype_l | stype | i_jalr; // jal 走NPC自带的加法运算   // ALU B is from instruction immediate
+</td></tr>
+<tr class="context"><td class="ln">61</td><td class="ln">78</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">62</td><td class="ln">79</td><td class="code"><span class="marker"> </span>  // signed extension
+</td></tr>
+<tr class="context"><td class="ln">63</td><td class="ln">80</td><td class="code"><span class="marker"> </span>  // EXT_CTRL_ITYPE_SHAMT 6&#x27;b100000
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -66,30 +83,30 @@</td></tr>
+<tr class="context"><td class="ln">66</td><td class="ln">83</td><td class="code"><span class="marker"> </span>  // EXT_CTRL_BTYPE	      6&#x27;b000100
+</td></tr>
+<tr class="context"><td class="ln">67</td><td class="ln">84</td><td class="code"><span class="marker"> </span>  // EXT_CTRL_UTYPE	      6&#x27;b000010
+</td></tr>
+<tr class="context"><td class="ln">68</td><td class="ln">85</td><td class="code"><span class="marker"> </span>  // EXT_CTRL_JTYPE	      6&#x27;b000001
+</td></tr>
+<tr class="delete"><td class="ln">69</td><td class="ln"></td><td class="code"><span class="marker">-</span>  assign EXTOp[5]    = 0;
+</td></tr>
+<tr class="delete"><td class="ln">70</td><td class="ln"></td><td class="code"><span class="marker">-</span>  assign EXTOp[4]    = i_addi | itype_l;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">86</td><td class="code"><span class="marker">+</span>  assign EXTOp[5]    = i_slli | i_srai | i_srli;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">87</td><td class="code"><span class="marker">+</span>  assign EXTOp[4]    = i_addi | itype_l | i_andi | i_slti | i_sltui | i_ori | i_xori | i_jalr;
+</td></tr>
+<tr class="context"><td class="ln">71</td><td class="ln">88</td><td class="code"><span class="marker"> </span>  assign EXTOp[3]    = stype; 
+</td></tr>
+<tr class="context"><td class="ln">72</td><td class="ln">89</td><td class="code"><span class="marker"> </span>  assign EXTOp[2]    = sbtype; 
+</td></tr>
+<tr class="context"><td class="ln">73</td><td class="ln">90</td><td class="code"><span class="marker"> </span>  assign EXTOp[1]    = LUI;
+</td></tr>
+<tr class="delete"><td class="ln">74</td><td class="ln"></td><td class="code"><span class="marker">-</span>  assign EXTOp[0]    = i_jal;         
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">91</td><td class="code"><span class="marker">+</span>  assign EXTOp[0]    = i_jal;        
+</td></tr>
+<tr class="context"><td class="ln">75</td><td class="ln">92</td><td class="code"><span class="marker"> </span>  
+</td></tr>
+<tr class="context"><td class="ln">76</td><td class="ln">93</td><td class="code"><span class="marker"> </span>  // WDSel_FromALU 2&#x27;b00
+</td></tr>
+<tr class="context"><td class="ln">77</td><td class="ln">94</td><td class="code"><span class="marker"> </span>  // WDSel_FromMEM 2&#x27;b01
+</td></tr>
+<tr class="context"><td class="ln">78</td><td class="ln">95</td><td class="code"><span class="marker"> </span>  // WDSel_FromPC  2&#x27;b10 
+</td></tr>
+<tr class="delete"><td class="ln">79</td><td class="ln"></td><td class="code"><span class="marker">-</span>    assign WDSel[1] = i_jal;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">96</td><td class="code"><span class="marker">+</span>    assign WDSel[1] = i_jal | i_jalr;
+</td></tr>
+<tr class="context"><td class="ln">80</td><td class="ln">97</td><td class="code"><span class="marker"> </span>    assign WDSel[0] = itype_l;
+</td></tr>
+<tr class="context"><td class="ln">81</td><td class="ln">98</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">82</td><td class="ln">99</td><td class="code"><span class="marker"> </span>  // NPC_PLUS4   3&#x27;b000
+</td></tr>
+<tr class="context"><td class="ln">83</td><td class="ln">100</td><td class="code"><span class="marker"> </span>  // NPC_BRANCH  3&#x27;b001
+</td></tr>
+<tr class="context"><td class="ln">84</td><td class="ln">101</td><td class="code"><span class="marker"> </span>  // NPC_JUMP    3&#x27;b010
+</td></tr>
+<tr class="context"><td class="ln">85</td><td class="ln">102</td><td class="code"><span class="marker"> </span>  // NPC_JALR	   3&#x27;b100
+</td></tr>
+<tr class="delete"><td class="ln">86</td><td class="ln"></td><td class="code"><span class="marker">-</span>    assign NPCOp[2] = 0;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">103</td><td class="code"><span class="marker">+</span>    assign NPCOp[2] = i_jalr;
+</td></tr>
+<tr class="context"><td class="ln">87</td><td class="ln">104</td><td class="code"><span class="marker"> </span>    assign NPCOp[1] = i_jal;
+</td></tr>
+<tr class="context"><td class="ln">88</td><td class="ln">105</td><td class="code"><span class="marker"> </span>    assign NPCOp[0] = sbtype &amp; Zero;
+</td></tr>
+<tr class="context"><td class="ln">89</td><td class="ln">106</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">90</td><td class="ln">107</td><td class="code"><span class="marker"> </span>// ALUOp_nop 5&#x27;b00000
+</td></tr>
+<tr class="context"><td class="ln">91</td><td class="ln">108</td><td class="code"><span class="marker"> </span>// ALUOp_lui 5&#x27;b00001
+</td></tr>
+<tr class="delete"><td class="ln">92</td><td class="ln"></td><td class="code"><span class="marker">-</span>// ALUOp_add 5&#x27;b00011
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">109</td><td class="code"><span class="marker">+</span>// ALUOp_add 5&#x27;b00011 jalr会使用加法运算，所以jalr也使用这个op码
+</td></tr>
+<tr class="context"><td class="ln">93</td><td class="ln">110</td><td class="code"><span class="marker"> </span>// ALUOp_sub 5&#x27;b00100
+</td></tr>
+<tr class="context"><td class="ln">94</td><td class="ln">111</td><td class="code"><span class="marker"> </span>// ALUOp_xor 5&#x27;b01100
+</td></tr>
+<tr class="context"><td class="ln">95</td><td class="ln">112</td><td class="code"><span class="marker"> </span>// ALUOp_or 5&#x27;b01101
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -97,10 +114,20 @@</td></tr>
+<tr class="context"><td class="ln">97</td><td class="ln">114</td><td class="code"><span class="marker"> </span>// ALUOp_sll 5&#x27;b01111
+</td></tr>
+<tr class="context"><td class="ln">98</td><td class="ln">115</td><td class="code"><span class="marker"> </span>// ALUOp_srl 5&#x27;b10000
+</td></tr>
+<tr class="context"><td class="ln">99</td><td class="ln">116</td><td class="code"><span class="marker"> </span>// ALUOp_sra 5&#x27;b10001
+</td></tr>
+<tr class="delete"><td class="ln">100</td><td class="ln"></td><td class="code"><span class="marker">-</span>    assign ALUOp[4] = i_srl | i_sra;
+</td></tr>
+<tr class="delete"><td class="ln">101</td><td class="ln"></td><td class="code"><span class="marker">-</span>    assign ALUOp[3] = i_and | i_or | i_sll | i_xor;
+</td></tr>
+<tr class="delete"><td class="ln">102</td><td class="ln"></td><td class="code"><span class="marker">-</span>    assign ALUOp[2] = i_and | i_or | i_sub | i_beq | i_sll | i_xor;
+</td></tr>
+<tr class="delete"><td class="ln">103</td><td class="ln"></td><td class="code"><span class="marker">-</span>    assign ALUOp[1] = i_addi | i_add | i_and | i_sll | itype_l | stype ;
+</td></tr>
+<tr class="delete"><td class="ln">104</td><td class="ln"></td><td class="code"><span class="marker">-</span>	  assign ALUOp[0] = i_addi | i_add | i_or | LUI | i_sll | i_sra | itype_l | stype ;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">117</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">118</td><td class="code"><span class="marker">+</span>// `define ALUOp_auipc 5&#x27;b00010
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">119</td><td class="code"><span class="marker">+</span>// `define ALUOp_bne 5&#x27;b00101
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">120</td><td class="code"><span class="marker">+</span>// `define ALUOp_blt 5&#x27;b00110
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">121</td><td class="code"><span class="marker">+</span>// `define ALUOp_bge 5&#x27;b00111
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">122</td><td class="code"><span class="marker">+</span>// `define ALUOp_bltu 5&#x27;b01000
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">123</td><td class="code"><span class="marker">+</span>// `define ALUOp_bgeu 5&#x27;b01001
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">124</td><td class="code"><span class="marker">+</span>// `define ALUOp_slt 5&#x27;b01010
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">125</td><td class="code"><span class="marker">+</span>// `define ALUOp_sltu 5&#x27;b01011
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">126</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">127</td><td class="code"><span class="marker">+</span>    assign ALUOp[4] = i_srl | i_sra | i_srai | i_srli;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">128</td><td class="code"><span class="marker">+</span>    assign ALUOp[3] = i_and | i_or | i_sll | i_xor | i_slt | i_sltu | i_bltu | i_bgeu | i_slti | i_sltui | i_andi | i_xori | i_ori | i_slli;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">129</td><td class="code"><span class="marker">+</span>    assign ALUOp[2] = i_and | i_andi | i_or | i_ori | i_sub | i_beq | i_sll | i_slli | i_xor | i_xori | i_bne | i_blt | i_bge;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">130</td><td class="code"><span class="marker">+</span>    assign ALUOp[1] = i_addi | i_add | i_and | i_andi | i_sll | i_slli | itype_l | stype | i_blt | i_bge | i_slt | i_slti | i_sltu | i_sltui | i_jalr;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">131</td><td class="code"><span class="marker">+</span>	  assign ALUOp[0] = i_addi | i_add | i_or | i_ori | LUI | i_sll | i_slli | i_sra | i_srai | itype_l | stype | i_bne | i_bge | i_bgeu | i_sltu | i_sltui | i_jalr;
+</td></tr>
+<tr class="context"><td class="ln">105</td><td class="ln">132</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">106</td><td class="ln">133</td><td class="code"><span class="marker"> </span>endmodule
+</td></tr>
+</tbody></table></section>
+<section class="file" id="file-7"><header><div><span class="status modified">modified</span> <strong>single-cycle/dm.v</strong></div><div class="numbers">+1 -1</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -12,7 +12,7 @@</td></tr>
+<tr class="context"><td class="ln">12</td><td class="ln">12</td><td class="code"><span class="marker"> </span>   always @(posedge clk)
+</td></tr>
+<tr class="context"><td class="ln">13</td><td class="ln">13</td><td class="code"><span class="marker"> </span>      if (DMWr) begin
+</td></tr>
+<tr class="context"><td class="ln">14</td><td class="ln">14</td><td class="code"><span class="marker"> </span>         dmem[addr[8:2]] &lt;= din;
+</td></tr>
+<tr class="delete"><td class="ln">15</td><td class="ln"></td><td class="code"><span class="marker">-</span>         $write(&quot; memaddr = %h, memdata = %h&quot;, addr[31:0], din);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">15</td><td class="code"><span class="marker">+</span>         if ($test$plusargs(&quot;TRACE&quot;)) $write(&quot; memaddr = %h, memdata = %h&quot;, addr[31:0], din);
+</td></tr>
+<tr class="context"><td class="ln">16</td><td class="ln">16</td><td class="code"><span class="marker"> </span>      end
+</td></tr>
+<tr class="context"><td class="ln">17</td><td class="ln">17</td><td class="code"><span class="marker"> </span>   
+</td></tr>
+<tr class="context"><td class="ln">18</td><td class="ln">18</td><td class="code"><span class="marker"> </span>     //load
+</td></tr>
+</tbody></table></section>
+<section class="file" id="file-8"><header><div><span class="status modified">modified</span> <strong>single-cycle/sccomp_tb.v</strong></div><div class="numbers">+74 -2</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -3,16 +3,62 @@</td></tr>
+<tr class="context"><td class="ln">3</td><td class="ln">3</td><td class="code"><span class="marker"> </span>   reg    clk, rstn;
+</td></tr>
+<tr class="context"><td class="ln">4</td><td class="ln">4</td><td class="code"><span class="marker"> </span>   reg  [4:0] reg_sel;
+</td></tr>
+<tr class="context"><td class="ln">5</td><td class="ln">5</td><td class="code"><span class="marker"> </span>   wire [31:0] reg_data;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">6</td><td class="code"><span class="marker">+</span>   reg [1023:0] program_file;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">7</td><td class="code"><span class="marker">+</span>   integer cycle;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">8</td><td class="code"><span class="marker">+</span>   integer max_cycles;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">9</td><td class="code"><span class="marker">+</span>   integer program_words;
+</td></tr>
+<tr class="context"><td class="ln">6</td><td class="ln">10</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">7</td><td class="ln">11</td><td class="code"><span class="marker"> </span>   // instantiation of sccomp
+</td></tr>
+<tr class="context"><td class="ln">8</td><td class="ln">12</td><td class="code"><span class="marker"> </span>   sccomp sccomp(.clk(clk), .rstn(rstn), .reg_sel(reg_sel), .reg_data(reg_data));
+</td></tr>
+<tr class="context"><td class="ln">9</td><td class="ln">13</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">14</td><td class="code"><span class="marker">+</span>   task print_summary;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">15</td><td class="code"><span class="marker">+</span>      begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">16</td><td class="code"><span class="marker">+</span>         $display(&quot;&quot;);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">17</td><td class="code"><span class="marker">+</span>         $display(&quot;========== Single-cycle CPU summary ==========&quot;);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">18</td><td class="code"><span class="marker">+</span>         $display(&quot;program = %0s&quot;, program_file);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">19</td><td class="code"><span class="marker">+</span>         $display(&quot;cycles  = %0d&quot;, cycle);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">20</td><td class="code"><span class="marker">+</span>         $display(&quot;key registers:&quot;);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">21</td><td class="code"><span class="marker">+</span>         $display(&quot;x5  = %h   x6  = %h   x7  = %h   x8  = %h&quot;,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">22</td><td class="code"><span class="marker">+</span>                  sccomp.U_SCCPU.U_RF.rf[5], sccomp.U_SCCPU.U_RF.rf[6],
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">23</td><td class="code"><span class="marker">+</span>                  sccomp.U_SCCPU.U_RF.rf[7], sccomp.U_SCCPU.U_RF.rf[8]);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">24</td><td class="code"><span class="marker">+</span>         $display(&quot;x9  = %h   x10 = %h   x18 = %h   x19 = %h&quot;,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">25</td><td class="code"><span class="marker">+</span>                  sccomp.U_SCCPU.U_RF.rf[9], sccomp.U_SCCPU.U_RF.rf[10],
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">26</td><td class="code"><span class="marker">+</span>                  sccomp.U_SCCPU.U_RF.rf[18], sccomp.U_SCCPU.U_RF.rf[19]);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">27</td><td class="code"><span class="marker">+</span>         $display(&quot;x20 = %h   x21 = %h   x22 = %h   x23 = %h&quot;,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">28</td><td class="code"><span class="marker">+</span>                  sccomp.U_SCCPU.U_RF.rf[20], sccomp.U_SCCPU.U_RF.rf[21],
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">29</td><td class="code"><span class="marker">+</span>                  sccomp.U_SCCPU.U_RF.rf[22], sccomp.U_SCCPU.U_RF.rf[23]);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">30</td><td class="code"><span class="marker">+</span>         $display(&quot;x25 = %h   x26 = %h   x27 = %h   x28 = %h   x29 = %h&quot;,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">31</td><td class="code"><span class="marker">+</span>                  sccomp.U_SCCPU.U_RF.rf[25], sccomp.U_SCCPU.U_RF.rf[26],
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">32</td><td class="code"><span class="marker">+</span>                  sccomp.U_SCCPU.U_RF.rf[27], sccomp.U_SCCPU.U_RF.rf[28],
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">33</td><td class="code"><span class="marker">+</span>                  sccomp.U_SCCPU.U_RF.rf[29]);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">34</td><td class="code"><span class="marker">+</span>         $display(&quot;data memory:&quot;);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">35</td><td class="code"><span class="marker">+</span>         $display(&quot;mem[0x000] = %h   mem[0x004] = %h   mem[0x008] = %h&quot;,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">36</td><td class="code"><span class="marker">+</span>                  sccomp.U_DM.dmem[0], sccomp.U_DM.dmem[1], sccomp.U_DM.dmem[2]);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">37</td><td class="code"><span class="marker">+</span>         $display(&quot;sort input  mem[0x180] = %h&quot;, sccomp.U_DM.dmem[96]);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">38</td><td class="code"><span class="marker">+</span>         $display(&quot;sort output mem[0x184] = %h&quot;, sccomp.U_DM.dmem[97]);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">39</td><td class="code"><span class="marker">+</span>         $display(&quot;==============================================&quot;);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">40</td><td class="code"><span class="marker">+</span>      end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">41</td><td class="code"><span class="marker">+</span>   endtask
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">42</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="context"><td class="ln">10</td><td class="ln">43</td><td class="code"><span class="marker"> </span>   initial begin
+</td></tr>
+<tr class="delete"><td class="ln">11</td><td class="ln"></td><td class="code"><span class="marker">-</span>     // input instructions for simulation, rv32_sc_sim
+</td></tr>
+<tr class="delete"><td class="ln">12</td><td class="ln"></td><td class="code"><span class="marker">-</span>      $readmemh(&quot;rv32_sc_sim.dat&quot;, sccomp.U_imem.RAM);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">44</td><td class="code"><span class="marker">+</span>      if (!$value$plusargs(&quot;PROGRAM=%s&quot;, program_file))
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">45</td><td class="code"><span class="marker">+</span>         program_file = &quot;Test_30_Instr.dat&quot;;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">46</td><td class="code"><span class="marker">+</span>      if (!$value$plusargs(&quot;MAX_CYCLES=%d&quot;, max_cycles))
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">47</td><td class="code"><span class="marker">+</span>         max_cycles = 500;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">48</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">49</td><td class="code"><span class="marker">+</span>      $display(&quot;[SC] load program: %0s&quot;, program_file);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">50</td><td class="code"><span class="marker">+</span>      if ($value$plusargs(&quot;PROGRAM_WORDS=%d&quot;, program_words))
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">51</td><td class="code"><span class="marker">+</span>         $readmemh(program_file, sccomp.U_imem.RAM, 0, program_words - 1);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">52</td><td class="code"><span class="marker">+</span>      else
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">53</td><td class="code"><span class="marker">+</span>         $readmemh(program_file, sccomp.U_imem.RAM);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">54</td><td class="code"><span class="marker">+</span>      if ($test$plusargs(&quot;DETAIL&quot;)) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">55</td><td class="code"><span class="marker">+</span>         $display(&quot;cycle | PC       | instr    | RegWrite rd  WD       | MemWrite DM_addr  DM_wdata DM_rdata&quot;);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">56</td><td class="code"><span class="marker">+</span>         $display(&quot;------+----------+----------+------------------------+-----------------------------------&quot;);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">57</td><td class="code"><span class="marker">+</span>      end
+</td></tr>
+<tr class="context"><td class="ln">13</td><td class="ln">58</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">14</td><td class="ln">59</td><td class="code"><span class="marker"> </span>      clk = 1;
+</td></tr>
+<tr class="context"><td class="ln">15</td><td class="ln">60</td><td class="code"><span class="marker"> </span>      rstn = 1;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">61</td><td class="code"><span class="marker">+</span>      cycle = 0;
+</td></tr>
+<tr class="context"><td class="ln">16</td><td class="ln">62</td><td class="code"><span class="marker"> </span>      #10 ;
+</td></tr>
+<tr class="context"><td class="ln">17</td><td class="ln">63</td><td class="code"><span class="marker"> </span>      rstn = 0;
+</td></tr>
+<tr class="context"><td class="ln">18</td><td class="ln">64</td><td class="code"><span class="marker"> </span>      reg_sel = 7;
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -21,5 +67,31 @@</td></tr>
+<tr class="context"><td class="ln">21</td><td class="ln">67</td><td class="code"><span class="marker"> </span>   always begin
+</td></tr>
+<tr class="context"><td class="ln">22</td><td class="ln">68</td><td class="code"><span class="marker"> </span>      #(5) clk = ~clk;
+</td></tr>
+<tr class="context"><td class="ln">23</td><td class="ln">69</td><td class="code"><span class="marker"> </span>   end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">70</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">71</td><td class="code"><span class="marker">+</span>   always @(posedge clk) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">72</td><td class="code"><span class="marker">+</span>      if (!rstn) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">73</td><td class="code"><span class="marker">+</span>         cycle = cycle + 1;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">74</td><td class="code"><span class="marker">+</span>         if ($test$plusargs(&quot;DETAIL&quot;)) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">75</td><td class="code"><span class="marker">+</span>            $display(&quot;%5d | %h | %h |    %b     x%02d %h |    %b     %h %h %h&quot;,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">76</td><td class="code"><span class="marker">+</span>                     cycle,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">77</td><td class="code"><span class="marker">+</span>                     sccomp.PC,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">78</td><td class="code"><span class="marker">+</span>                     sccomp.instr,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">79</td><td class="code"><span class="marker">+</span>                     sccomp.U_SCCPU.RegWrite,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">80</td><td class="code"><span class="marker">+</span>                     sccomp.U_SCCPU.rd,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">81</td><td class="code"><span class="marker">+</span>                     sccomp.U_SCCPU.WD,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">82</td><td class="code"><span class="marker">+</span>                     sccomp.MemWrite,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">83</td><td class="code"><span class="marker">+</span>                     sccomp.dm_addr,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">84</td><td class="code"><span class="marker">+</span>                     sccomp.dm_din,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">85</td><td class="code"><span class="marker">+</span>                     sccomp.dm_dout);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">86</td><td class="code"><span class="marker">+</span>         end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">87</td><td class="code"><span class="marker">+</span>         if (cycle &gt;= max_cycles) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">88</td><td class="code"><span class="marker">+</span>            if ($test$plusargs(&quot;DETAIL&quot;))
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">89</td><td class="code"><span class="marker">+</span>               $display(&quot;[SC] finish after %0d cycles&quot;, cycle);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">90</td><td class="code"><span class="marker">+</span>            else
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">91</td><td class="code"><span class="marker">+</span>               print_summary();
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">92</td><td class="code"><span class="marker">+</span>            $finish;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">93</td><td class="code"><span class="marker">+</span>         end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">94</td><td class="code"><span class="marker">+</span>      end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">95</td><td class="code"><span class="marker">+</span>   end
+</td></tr>
+<tr class="context"><td class="ln">24</td><td class="ln">96</td><td class="code"><span class="marker"> </span>   
+</td></tr>
+<tr class="context"><td class="ln">25</td><td class="ln">97</td><td class="code"><span class="marker"> </span>endmodule
+</td></tr>
+</tbody></table></section>
+<section class="file" id="file-9"><header><div><span class="status modified">modified</span> <strong>pipeline/EXT.v</strong></div><div class="numbers">+5 -0</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -3,6 +3,8 @@</td></tr>
+<tr class="context"><td class="ln">3</td><td class="ln">3</td><td class="code"><span class="marker"> </span>    input	[11:0]			iimm, //instr[31:20], 12 bits
+</td></tr>
+<tr class="context"><td class="ln">4</td><td class="ln">4</td><td class="code"><span class="marker"> </span>	input	[11:0]			simm, //instr[31:25, 11:7], 12 bits
+</td></tr>
+<tr class="context"><td class="ln">5</td><td class="ln">5</td><td class="code"><span class="marker"> </span>	input	[19:0]			uimm, // U type
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">6</td><td class="code"><span class="marker">+</span>	input	[11:0]			bimm, //instrD[31], instrD[7], instrD[30:25], instrD[11:8], 12 bits
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">7</td><td class="code"><span class="marker">+</span>	input	[19:0]			jimm, //J type
+</td></tr>
+<tr class="context"><td class="ln">6</td><td class="ln">8</td><td class="code"><span class="marker"> </span>	input	[5:0]			EXTOp,
+</td></tr>
+<tr class="context"><td class="ln">7</td><td class="ln">9</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">8</td><td class="ln">10</td><td class="code"><span class="marker"> </span>	output	reg [31:0] 	    immout
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -10,9 +12,12 @@</td></tr>
+<tr class="context"><td class="ln">10</td><td class="ln">12</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">11</td><td class="ln">13</td><td class="code"><span class="marker"> </span>always  @(*)
+</td></tr>
+<tr class="context"><td class="ln">12</td><td class="ln">14</td><td class="code"><span class="marker"> </span>	 case (EXTOp)
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">15</td><td class="code"><span class="marker">+</span>	 	`EXT_CTRL_ITYPE_SHAMT:	immout &lt;= {7&#x27;b0, iimm[4:0]}; // 0000000SHMAT
+</td></tr>
+<tr class="context"><td class="ln">13</td><td class="ln">16</td><td class="code"><span class="marker"> </span>		`EXT_CTRL_ITYPE:	immout &lt;= {{20{iimm[11]}}, iimm[11:0]};
+</td></tr>
+<tr class="context"><td class="ln">14</td><td class="ln">17</td><td class="code"><span class="marker"> </span>		`EXT_CTRL_STYPE:	immout &lt;= {{20{simm[11]}}, simm[11:0]};
+</td></tr>
+<tr class="context"><td class="ln">15</td><td class="ln">18</td><td class="code"><span class="marker"> </span>		`EXT_CTRL_UTYPE:	immout &lt;= {uimm[19:0], 12&#x27;b0};     //???????????12??0
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">19</td><td class="code"><span class="marker">+</span>		`EXT_CTRL_BTYPE:    immout &lt;= {{19{bimm[11]}}, bimm[11:0], 1&#x27;b0};
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">20</td><td class="code"><span class="marker">+</span>		`EXT_CTRL_JTYPE:	immout &lt;= {{21{jimm[19]}}, jimm[19:0], 1&#x27;b0};
+</td></tr>
+<tr class="context"><td class="ln">16</td><td class="ln">21</td><td class="code"><span class="marker"> </span>		default:	        immout &lt;= 32&#x27;b0;
+</td></tr>
+<tr class="context"><td class="ln">17</td><td class="ln">22</td><td class="code"><span class="marker"> </span>	 endcase
+</td></tr>
+<tr class="context"><td class="ln">18</td><td class="ln">23</td><td class="code"><span class="marker"> </span>       
+</td></tr>
+</tbody></table></section>
+<section class="file" id="file-10"><header><div><span class="status modified">modified</span> <strong>pipeline/NPC.v</strong></div><div class="numbers">+15 -2</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -1,20 +1,33 @@</td></tr>
+<tr class="context"><td class="ln">1</td><td class="ln">1</td><td class="code"><span class="marker"> </span>`include &quot;ctrl_encode_def.v&quot;
+</td></tr>
+<tr class="context"><td class="ln">2</td><td class="ln">2</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="delete"><td class="ln">3</td><td class="ln"></td><td class="code"><span class="marker">-</span>module NPC(PC, NPCOp, IMM, NPC);  // next pc module
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">3</td><td class="code"><span class="marker">+</span>module NPC(PC, NPCOp, IMM, aluout, stall, NPC);  // next pc module
+</td></tr>
+<tr class="context"><td class="ln">4</td><td class="ln">4</td><td class="code"><span class="marker"> </span>   input  [31:0] PC;        // pc
+</td></tr>
+<tr class="context"><td class="ln">5</td><td class="ln">5</td><td class="code"><span class="marker"> </span>   input  [4:0]  NPCOp;     // next pc operation
+</td></tr>
+<tr class="context"><td class="ln">6</td><td class="ln">6</td><td class="code"><span class="marker"> </span>   input  [31:0] IMM;       // immediate
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">7</td><td class="code"><span class="marker">+</span>   input [31:0] aluout;     // alu out 给 jalr 使用
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">8</td><td class="code"><span class="marker">+</span>   input stall;             // stall 信号
+</td></tr>
+<tr class="context"><td class="ln">7</td><td class="ln">9</td><td class="code"><span class="marker"> </span>   output reg [31:0] NPC;   // next pc
+</td></tr>
+<tr class="context"><td class="ln">8</td><td class="ln">10</td><td class="code"><span class="marker"> </span>   
+</td></tr>
+<tr class="context"><td class="ln">9</td><td class="ln">11</td><td class="code"><span class="marker"> </span>   wire [31:0] PCPLUS4;
+</td></tr>
+<tr class="context"><td class="ln">10</td><td class="ln">12</td><td class="code"><span class="marker"> </span>   assign PCPLUS4 = PC + 4; // pc + 4
+</td></tr>
+<tr class="context"><td class="ln">11</td><td class="ln">13</td><td class="code"><span class="marker"> </span>  
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">14</td><td class="code"><span class="marker">+</span>// `define NPC_PLUS4   5&#x27;b00000
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">15</td><td class="code"><span class="marker">+</span>// `define NPC_BRANCH  5&#x27;b00001
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">16</td><td class="code"><span class="marker">+</span>// `define NPC_JUMP    5&#x27;b00010
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">17</td><td class="code"><span class="marker">+</span>// `define NPC_JALR 5&#x27;b00100
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">18</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="context"><td class="ln">12</td><td class="ln">19</td><td class="code"><span class="marker"> </span>   always @(*) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">20</td><td class="code"><span class="marker">+</span>        if (stall) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">21</td><td class="code"><span class="marker">+</span>            NPC = PC;  // stall
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">22</td><td class="code"><span class="marker">+</span>        end else begin
+</td></tr>
+<tr class="context"><td class="ln">13</td><td class="ln">23</td><td class="code"><span class="marker"> </span>        case (NPCOp)
+</td></tr>
+<tr class="context"><td class="ln">14</td><td class="ln">24</td><td class="code"><span class="marker"> </span>            `NPC_PLUS4:  NPC = PCPLUS4;
+</td></tr>
+<tr class="delete"><td class="ln">15</td><td class="ln"></td><td class="code"><span class="marker">-</span>  
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">25</td><td class="code"><span class="marker">+</span>            `NPC_BRANCH: NPC = PC + IMM - 8;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">26</td><td class="code"><span class="marker">+</span>            `NPC_JUMP:   NPC = PC + IMM - 8;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">27</td><td class="code"><span class="marker">+</span>            `NPC_JALR:   NPC = aluout;
+</td></tr>
+<tr class="context"><td class="ln">16</td><td class="ln">28</td><td class="code"><span class="marker"> </span>            default:     NPC = PCPLUS4;
+</td></tr>
+<tr class="context"><td class="ln">17</td><td class="ln">29</td><td class="code"><span class="marker"> </span>        endcase
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">30</td><td class="code"><span class="marker">+</span>        end
+</td></tr>
+<tr class="context"><td class="ln">18</td><td class="ln">31</td><td class="code"><span class="marker"> </span>    end // end always
+</td></tr>
+<tr class="context"><td class="ln">19</td><td class="ln">32</td><td class="code"><span class="marker"> </span>   
+</td></tr>
+<tr class="context"><td class="ln">20</td><td class="ln">33</td><td class="code"><span class="marker"> </span>endmodule
+</td></tr>
+</tbody></table></section>
+<section class="file" id="file-11"><header><div><span class="status modified">modified</span> <strong>pipeline/PC.v</strong></div><div class="numbers">+4 -1</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -1,6 +1,7 @@</td></tr>
+<tr class="delete"><td class="ln">1</td><td class="ln"></td><td class="code"><span class="marker">-</span>module PC( clk, rst, NPC, PC );
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">1</td><td class="code"><span class="marker">+</span>module PC( clk, rst,  stall, NPC, PC);
+</td></tr>
+<tr class="context"><td class="ln">2</td><td class="ln">2</td><td class="code"><span class="marker"> </span>  input              clk;
+</td></tr>
+<tr class="context"><td class="ln">3</td><td class="ln">3</td><td class="code"><span class="marker"> </span>  input              rst;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">4</td><td class="code"><span class="marker">+</span>  input              stall;  // 加入 stall 控制信号
+</td></tr>
+<tr class="context"><td class="ln">4</td><td class="ln">5</td><td class="code"><span class="marker"> </span>  input       [31:0] NPC;
+</td></tr>
+<tr class="context"><td class="ln">5</td><td class="ln">6</td><td class="code"><span class="marker"> </span>  output reg  [31:0] PC;
+</td></tr>
+<tr class="context"><td class="ln">6</td><td class="ln">7</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -8,6 +9,8 @@</td></tr>
+<tr class="context"><td class="ln">8</td><td class="ln">9</td><td class="code"><span class="marker"> </span>    if (rst) begin
+</td></tr>
+<tr class="context"><td class="ln">9</td><td class="ln">10</td><td class="code"><span class="marker"> </span>       PC &lt;= 32&#x27;h0000_0000;
+</td></tr>
+<tr class="context"><td class="ln">10</td><td class="ln">11</td><td class="code"><span class="marker"> </span>       //$write(&quot;\n reset pc = %h: &quot;, PC);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">12</td><td class="code"><span class="marker">+</span>       end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">13</td><td class="code"><span class="marker">+</span>    else if (stall) begin  
+</td></tr>
+<tr class="context"><td class="ln">11</td><td class="ln">14</td><td class="code"><span class="marker"> </span>       end
+</td></tr>
+<tr class="context"><td class="ln">12</td><td class="ln">15</td><td class="code"><span class="marker"> </span>    else 
+</td></tr>
+<tr class="context"><td class="ln">13</td><td class="ln">16</td><td class="code"><span class="marker"> </span>       begin 
+</td></tr>
+</tbody></table></section>
+<section class="file" id="file-12"><header><div><span class="status modified">modified</span> <strong>pipeline/PLCPU.v</strong></div><div class="numbers">+82 -24</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -10,6 +10,11 @@</td></tr>
+<tr class="context"><td class="ln">10</td><td class="ln">10</td><td class="code"><span class="marker"> </span>    output    mem_w,          // output: memory write signal
+</td></tr>
+<tr class="context"><td class="ln">11</td><td class="ln">11</td><td class="code"><span class="marker"> </span>    output    mem_r           // output: memory read signal
+</td></tr>
+<tr class="context"><td class="ln">12</td><td class="ln">12</td><td class="code"><span class="marker"> </span>);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">13</td><td class="code"><span class="marker">+</span>    wire stall;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">14</td><td class="code"><span class="marker">+</span>    wire flush;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">15</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">16</td><td class="code"><span class="marker">+</span>    wire [1:0] ForwardA, ForwardB;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">17</td><td class="code"><span class="marker">+</span>    wire ForwardMEM;
+</td></tr>
+<tr class="context"><td class="ln">13</td><td class="ln">18</td><td class="code"><span class="marker"> </span>    wire        RegWrite;    // control signal to register write
+</td></tr>
+<tr class="context"><td class="ln">14</td><td class="ln">19</td><td class="code"><span class="marker"> </span>    wire [5:0]  EXTOp;      // control signal to signed extension
+</td></tr>
+<tr class="context"><td class="ln">15</td><td class="ln">20</td><td class="code"><span class="marker"> </span>    wire [4:0]  ALUOp;       // ALU opertion
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -42,6 +47,12 @@</td></tr>
+<tr class="context"><td class="ln">42</td><td class="ln">47</td><td class="code"><span class="marker"> </span>	wire [19:0] uimm,jimm;
+</td></tr>
+<tr class="context"><td class="ln">43</td><td class="ln">48</td><td class="code"><span class="marker"> </span>	wire [31:0] immout;
+</td></tr>
+<tr class="context"><td class="ln">44</td><td class="ln">49</td><td class="code"><span class="marker"> </span>	
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">50</td><td class="code"><span class="marker">+</span>    wire IF_ID_Use_rs2;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">51</td><td class="code"><span class="marker">+</span>    // rs2 只有在EX阶段真正参与运算/比较时才置1
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">52</td><td class="code"><span class="marker">+</span>    assign IF_ID_Use_rs2 =
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">53</td><td class="code"><span class="marker">+</span>        (Op == 7&#x27;b0110011) ||   // R-type
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">54</td><td class="code"><span class="marker">+</span>        (Op == 7&#x27;b1100011);     // branch
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">55</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="context"><td class="ln">45</td><td class="ln">56</td><td class="code"><span class="marker"> </span>	//EX wires
+</td></tr>
+<tr class="context"><td class="ln">46</td><td class="ln">57</td><td class="code"><span class="marker"> </span>	wire [4:0] EX_rd;
+</td></tr>
+<tr class="context"><td class="ln">47</td><td class="ln">58</td><td class="code"><span class="marker"> </span>    wire [4:0] EX_rs1;
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -55,6 +66,7 @@</td></tr>
+<tr class="context"><td class="ln">55</td><td class="ln">66</td><td class="code"><span class="marker"> </span>    wire [4:0] EX_ALUOp;
+</td></tr>
+<tr class="context"><td class="ln">56</td><td class="ln">67</td><td class="code"><span class="marker"> </span>    wire [4:0] EX_NPCOp;
+</td></tr>
+<tr class="context"><td class="ln">57</td><td class="ln">68</td><td class="code"><span class="marker"> </span>    wire       EX_ALUSrc;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">69</td><td class="code"><span class="marker">+</span>    wire [2:0] EX_DMType;
+</td></tr>
+<tr class="context"><td class="ln">58</td><td class="ln">70</td><td class="code"><span class="marker"> </span>    wire [1:0] EX_WDSel;
+</td></tr>
+<tr class="context"><td class="ln">59</td><td class="ln">71</td><td class="code"><span class="marker"> </span>    wire [31:0] EX_pc;
+</td></tr>
+<tr class="context"><td class="ln">60</td><td class="ln">72</td><td class="code"><span class="marker"> </span>	
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -66,8 +78,8 @@</td></tr>
+<tr class="context"><td class="ln">66</td><td class="ln">78</td><td class="code"><span class="marker"> </span>	wire        MEM_RegWrite;
+</td></tr>
+<tr class="context"><td class="ln">67</td><td class="ln">79</td><td class="code"><span class="marker"> </span>	wire        MEM_MemWrite;
+</td></tr>
+<tr class="context"><td class="ln">68</td><td class="ln">80</td><td class="code"><span class="marker"> </span>	wire        MEM_MemRead;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">81</td><td class="code"><span class="marker">+</span>    wire [2:0] MEM_DMType;
+</td></tr>
+<tr class="context"><td class="ln">69</td><td class="ln">82</td><td class="code"><span class="marker"> </span>	wire [1:0] MEM_WDSel;
+</td></tr>
+<tr class="delete"><td class="ln">70</td><td class="ln"></td><td class="code"><span class="marker">-</span>
+</td></tr>
+<tr class="context"><td class="ln">71</td><td class="ln">83</td><td class="code"><span class="marker"> </span>    assign mem_w = MEM_MemWrite;
+</td></tr>
+<tr class="context"><td class="ln">72</td><td class="ln">84</td><td class="code"><span class="marker"> </span>    assign mem_r = MEM_MemRead;
+</td></tr>
+<tr class="context"><td class="ln">73</td><td class="ln">85</td><td class="code"><span class="marker"> </span>    
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -113,12 +125,12 @@</td></tr>
+<tr class="context"><td class="ln">113</td><td class="ln">125</td><td class="code"><span class="marker"> </span>		.ALUSrc(ALUSrc), .WDSel(WDSel)
+</td></tr>
+<tr class="context"><td class="ln">114</td><td class="ln">126</td><td class="code"><span class="marker"> </span>	);
+</td></tr>
+<tr class="context"><td class="ln">115</td><td class="ln">127</td><td class="code"><span class="marker"> </span> // instantiation of pc unit
+</td></tr>
+<tr class="delete"><td class="ln">116</td><td class="ln"></td><td class="code"><span class="marker">-</span>	PC U_PC(.clk(~clk), .rst(reset), .NPC(NPC), .PC(PC_out) );
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">128</td><td class="code"><span class="marker">+</span>	PC U_PC(.clk(~clk), .rst(reset), .stall(stall), .NPC(NPC), .PC(PC_out) );
+</td></tr>
+<tr class="context"><td class="ln">117</td><td class="ln">129</td><td class="code"><span class="marker"> </span>	NPC U_NPC(.PC(PC_out), .NPCOp(EX_NPCOp),
+</td></tr>
+<tr class="delete"><td class="ln">118</td><td class="ln"></td><td class="code"><span class="marker">-</span>	          .IMM(EX_immout), .NPC(NPC));
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">130</td><td class="code"><span class="marker">+</span>	          .IMM(EX_immout), .aluout(aluout), .stall(stall), .NPC(NPC));
+</td></tr>
+<tr class="context"><td class="ln">119</td><td class="ln">131</td><td class="code"><span class="marker"> </span>	EXT U_EXT(
+</td></tr>
+<tr class="delete"><td class="ln">120</td><td class="ln"></td><td class="code"><span class="marker">-</span>		.iimm(iimm), .simm(simm), 
+</td></tr>
+<tr class="delete"><td class="ln">121</td><td class="ln"></td><td class="code"><span class="marker">-</span>		.uimm(uimm), .EXTOp(EXTOp), .immout(immout)
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">132</td><td class="code"><span class="marker">+</span>		.iimm(iimm), .simm(simm), .bimm(bimm), .uimm(uimm), .jimm(jimm),
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">133</td><td class="code"><span class="marker">+</span>		.EXTOp(EXTOp), .immout(immout)
+</td></tr>
+<tr class="context"><td class="ln">122</td><td class="ln">134</td><td class="code"><span class="marker"> </span>	);
+</td></tr>
+<tr class="context"><td class="ln">123</td><td class="ln">135</td><td class="code"><span class="marker"> </span>	RF U_RF(
+</td></tr>
+<tr class="context"><td class="ln">124</td><td class="ln">136</td><td class="code"><span class="marker"> </span>		.clk(clk), .rst(reset),
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -128,17 +140,17 @@</td></tr>
+<tr class="context"><td class="ln">128</td><td class="ln">140</td><td class="code"><span class="marker"> </span>		.RD1(RD1), .RD2(RD2)
+</td></tr>
+<tr class="context"><td class="ln">129</td><td class="ln">141</td><td class="code"><span class="marker"> </span>	);
+</td></tr>
+<tr class="context"><td class="ln">130</td><td class="ln">142</td><td class="code"><span class="marker"> </span>// instantiation of alu unit
+</td></tr>
+<tr class="delete"><td class="ln">131</td><td class="ln"></td><td class="code"><span class="marker">-</span>	alu U_alu(.A(A), .B(B), .ALUOp(EX_ALUOp), .C(aluout), .Zero(Zero));
+</td></tr>
+<tr class="delete"><td class="ln">132</td><td class="ln"></td><td class="code"><span class="marker">-</span>	
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">143</td><td class="code"><span class="marker">+</span>	alu U_alu(.A(A), .B(B), .ALUOp(EX_ALUOp), .C(aluout), .Zero(Zero), .flush(flush));
+</td></tr>
+<tr class="context"><td class="ln">133</td><td class="ln">144</td><td class="code"><span class="marker"> </span>//please connnect the CPU by yourself
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">145</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="context"><td class="ln">134</td><td class="ln">146</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">135</td><td class="ln">147</td><td class="code"><span class="marker"> </span>//WD MUX
+</td></tr>
+<tr class="context"><td class="ln">136</td><td class="ln">148</td><td class="code"><span class="marker"> </span>always @(*)
+</td></tr>
+<tr class="context"><td class="ln">137</td><td class="ln">149</td><td class="code"><span class="marker"> </span>begin
+</td></tr>
+<tr class="context"><td class="ln">138</td><td class="ln">150</td><td class="code"><span class="marker"> </span>	case(WB_WDSel)
+</td></tr>
+<tr class="delete"><td class="ln">139</td><td class="ln"></td><td class="code"><span class="marker">-</span>		`WDSel_FromALU: WD&lt;=WB_aluout;
+</td></tr>
+<tr class="delete"><td class="ln">140</td><td class="ln"></td><td class="code"><span class="marker">-</span>		`WDSel_FromMEM: WD&lt;=WB_MemData;
+</td></tr>
+<tr class="delete"><td class="ln">141</td><td class="ln"></td><td class="code"><span class="marker">-</span>		`WDSel_FromPC:  WD&lt;=WB_pc+4;  //WB_pc��ǰ�漸����δ��4����Jָ��ԭʼ��ַ
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">151</td><td class="code"><span class="marker">+</span>		`WDSel_FromALU: WD = WB_aluout;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">152</td><td class="code"><span class="marker">+</span>		`WDSel_FromMEM: WD = WB_MemData;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">153</td><td class="code"><span class="marker">+</span>		`WDSel_FromPC:  WD = WB_pc+4;  
+</td></tr>
+<tr class="context"><td class="ln">142</td><td class="ln">154</td><td class="code"><span class="marker"> </span>	endcase
+</td></tr>
+<tr class="context"><td class="ln">143</td><td class="ln">155</td><td class="code"><span class="marker"> </span>end
+</td></tr>
+<tr class="context"><td class="ln">144</td><td class="ln">156</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -147,13 +159,29 @@</td></tr>
+<tr class="context"><td class="ln">147</td><td class="ln">159</td><td class="code"><span class="marker"> </span>    reg [31:0] alu_in2;  
+</td></tr>
+<tr class="context"><td class="ln">148</td><td class="ln">160</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">149</td><td class="ln">161</td><td class="code"><span class="marker"> </span>    always @(*) 
+</td></tr>
+<tr class="delete"><td class="ln">150</td><td class="ln"></td><td class="code"><span class="marker">-</span>    begin
+</td></tr>
+<tr class="delete"><td class="ln">151</td><td class="ln"></td><td class="code"><span class="marker">-</span>        alu_in1 &lt;= EX_RD1; //from regfile
+</td></tr>
+<tr class="delete"><td class="ln">152</td><td class="ln"></td><td class="code"><span class="marker">-</span>        alu_in2 &lt;= EX_RD2; //from regfile
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">162</td><td class="code"><span class="marker">+</span>begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">163</td><td class="code"><span class="marker">+</span>    case(ForwardA)
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">164</td><td class="code"><span class="marker">+</span>        2&#x27;b00: alu_in1 = EX_RD1; // 正常情况，无需前递
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">165</td><td class="code"><span class="marker">+</span>        2&#x27;b01: alu_in1 = WD;     // MEM/WB -&gt; EX
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">166</td><td class="code"><span class="marker">+</span>        2&#x27;b10: alu_in1 = MEM_aluout; // EX/MEM -&gt; EX 通常为ALU结果
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">167</td><td class="code"><span class="marker">+</span>        default: alu_in1 = 32&#x27;b0;    // 默认值（可选）
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">168</td><td class="code"><span class="marker">+</span>    endcase
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">169</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">170</td><td class="code"><span class="marker">+</span>    case(ForwardB)
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">171</td><td class="code"><span class="marker">+</span>        2&#x27;b00: alu_in2 = EX_RD2; // 正常情况，无需前递
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">172</td><td class="code"><span class="marker">+</span>        2&#x27;b01: alu_in2 = WD;      // MEM/WB -&gt; EX
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">173</td><td class="code"><span class="marker">+</span>        2&#x27;b10: alu_in2 = MEM_aluout; // EX/MEM -&gt; EX 通常为ALU结果
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">174</td><td class="code"><span class="marker">+</span>        default: alu_in2 = 32&#x27;b0;    // 默认值（可选）
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">175</td><td class="code"><span class="marker">+</span>    endcase
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">176</td><td class="code"><span class="marker">+</span>    // $write(&quot;alu_in1:%h, alu_in2:%h; ForwardAB=%b %b &quot;, alu_in1, alu_in2, ForwardA, ForwardB);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">177</td><td class="code"><span class="marker">+</span>end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">178</td><td class="code"><span class="marker">+</span>    
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">179</td><td class="code"><span class="marker">+</span>    always @(*) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">180</td><td class="code"><span class="marker">+</span>        if (ForwardMEM)
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">181</td><td class="code"><span class="marker">+</span>            memdata_wr = WD;       // MEM/WB -&gt; MEM
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">182</td><td class="code"><span class="marker">+</span>        else
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">183</td><td class="code"><span class="marker">+</span>            memdata_wr = MEM_RD2;  // 正常来自EX/MEM中的store data
+</td></tr>
+<tr class="context"><td class="ln">153</td><td class="ln">184</td><td class="code"><span class="marker"> </span>    end
+</td></tr>
+<tr class="delete"><td class="ln">154</td><td class="ln"></td><td class="code"><span class="marker">-</span>    
+</td></tr>
+<tr class="delete"><td class="ln">155</td><td class="ln"></td><td class="code"><span class="marker">-</span>    always @(*) 
+</td></tr>
+<tr class="delete"><td class="ln">156</td><td class="ln"></td><td class="code"><span class="marker">-</span>        memdata_wr &lt;= MEM_RD2;//from MEM
+</td></tr>
+<tr class="context"><td class="ln">157</td><td class="ln">185</td><td class="code"><span class="marker"> </span>        
+</td></tr>
+<tr class="context"><td class="ln">158</td><td class="ln">186</td><td class="code"><span class="marker"> </span>    assign A = alu_in1;
+</td></tr>
+<tr class="context"><td class="ln">159</td><td class="ln">187</td><td class="code"><span class="marker"> </span>    assign B = (EX_ALUSrc) ? EX_immout : alu_in2;//whether from EXT
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -167,11 +195,16 @@</td></tr>
+<tr class="context"><td class="ln">167</td><td class="ln">195</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">168</td><td class="ln">196</td><td class="code"><span class="marker"> </span>    wire [63:0] IF_ID_out;
+</td></tr>
+<tr class="context"><td class="ln">169</td><td class="ln">197</td><td class="code"><span class="marker"> </span>    assign instr = IF_ID_out[63:32];
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">198</td><td class="code"><span class="marker">+</span>    // always @(*) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">199</td><td class="code"><span class="marker">+</span>    //   $write(&quot;IF_ID_in:%h &quot;, IF_ID_in);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">200</td><td class="code"><span class="marker">+</span>    //   $write(&quot;flush:%b &quot;, flush);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">201</td><td class="code"><span class="marker">+</span>    // end
+</td></tr>
+<tr class="context"><td class="ln">170</td><td class="ln">202</td><td class="code"><span class="marker"> </span>    pl_reg #(.WIDTH(64))
+</td></tr>
+<tr class="context"><td class="ln">171</td><td class="ln">203</td><td class="code"><span class="marker"> </span>    IF_ID
+</td></tr>
+<tr class="delete"><td class="ln">172</td><td class="ln"></td><td class="code"><span class="marker">-</span>    (.clk(~clk), .rst(reset), 
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">204</td><td class="code"><span class="marker">+</span>    (.clk(~clk), .rst(reset), .flush(flush), .stall(stall),
+</td></tr>
+<tr class="context"><td class="ln">173</td><td class="ln">205</td><td class="code"><span class="marker"> </span>    .in(IF_ID_in), .out(IF_ID_out));
+</td></tr>
+<tr class="context"><td class="ln">174</td><td class="ln">206</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">207</td><td class="code"><span class="marker">+</span>    
+</td></tr>
+<tr class="context"><td class="ln">175</td><td class="ln">208</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">176</td><td class="ln">209</td><td class="code"><span class="marker"> </span>    //ID_EX
+</td></tr>
+<tr class="context"><td class="ln">177</td><td class="ln">210</td><td class="code"><span class="marker"> </span>    wire [193:0] ID_EX_in;
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -203,19 +236,20 @@</td></tr>
+<tr class="context"><td class="ln">203</td><td class="ln">236</td><td class="code"><span class="marker"> </span>    assign EX_RegWrite = ID_EX_out[143];//RFWr
+</td></tr>
+<tr class="context"><td class="ln">204</td><td class="ln">237</td><td class="code"><span class="marker"> </span>    assign EX_MemWrite = ID_EX_out[144];//DMWr
+</td></tr>
+<tr class="context"><td class="ln">205</td><td class="ln">238</td><td class="code"><span class="marker"> </span>    assign EX_ALUOp = ID_EX_out[149:145];
+</td></tr>
+<tr class="delete"><td class="ln">206</td><td class="ln"></td><td class="code"><span class="marker">-</span>    assign EX_NPCOp = {ID_EX_out[154:151], ID_EX_out[150] &amp; Zero};
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">239</td><td class="code"><span class="marker">+</span>    assign EX_NPCOp = {ID_EX_out[154:151], ID_EX_out[150] &amp; flush}; // flush而非Zero
+</td></tr>
+<tr class="context"><td class="ln">207</td><td class="ln">240</td><td class="code"><span class="marker"> </span>    assign EX_ALUSrc = ID_EX_out[155];
+</td></tr>
+<tr class="context"><td class="ln">208</td><td class="ln">241</td><td class="code"><span class="marker"> </span>    assign EX_DMType = ID_EX_out[158:156];
+</td></tr>
+<tr class="context"><td class="ln">209</td><td class="ln">242</td><td class="code"><span class="marker"> </span>    assign EX_WDSel = ID_EX_out[160:159];
+</td></tr>
+<tr class="context"><td class="ln">210</td><td class="ln">243</td><td class="code"><span class="marker"> </span>    assign EX_MemRead = ID_EX_out[161];
+</td></tr>
+<tr class="context"><td class="ln">211</td><td class="ln">244</td><td class="code"><span class="marker"> </span>    assign EX_pc = ID_EX_out[31:0];
+</td></tr>
+<tr class="context"><td class="ln">212</td><td class="ln">245</td><td class="code"><span class="marker"> </span>    //assign EX_inst = ID_EX_out[193:162];
+</td></tr>
+<tr class="delete"><td class="ln">213</td><td class="ln"></td><td class="code"><span class="marker">-</span>    
+</td></tr>
+<tr class="context"><td class="ln">214</td><td class="ln">246</td><td class="code"><span class="marker"> </span>    pl_reg #(.WIDTH(194))
+</td></tr>
+<tr class="context"><td class="ln">215</td><td class="ln">247</td><td class="code"><span class="marker"> </span>    ID_EX
+</td></tr>
+<tr class="delete"><td class="ln">216</td><td class="ln"></td><td class="code"><span class="marker">-</span>    (.clk(~clk), .rst(reset), 
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">248</td><td class="code"><span class="marker">+</span>    (.clk(~clk), .rst(reset), .flush(flush | stall),  .stall(stall),
+</td></tr>
+<tr class="context"><td class="ln">217</td><td class="ln">249</td><td class="code"><span class="marker"> </span>    .in(ID_EX_in), .out(ID_EX_out));
+</td></tr>
+<tr class="delete"><td class="ln">218</td><td class="ln"></td><td class="code"><span class="marker">-</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">250</td><td class="code"><span class="marker">+</span>    // always @(*) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">251</td><td class="code"><span class="marker">+</span>    //   $write(&quot;ID_EX_out:%h&quot;, ID_EX_out);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">252</td><td class="code"><span class="marker">+</span>    // end
+</td></tr>
+<tr class="context"><td class="ln">219</td><td class="ln">253</td><td class="code"><span class="marker"> </span>    
+</td></tr>
+<tr class="context"><td class="ln">220</td><td class="ln">254</td><td class="code"><span class="marker"> </span>    //EX_MEM
+</td></tr>
+<tr class="context"><td class="ln">221</td><td class="ln">255</td><td class="code"><span class="marker"> </span>    wire [145:0] EX_MEM_in;
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -245,7 +279,7 @@</td></tr>
+<tr class="context"><td class="ln">245</td><td class="ln">279</td><td class="code"><span class="marker"> </span> 
+</td></tr>
+<tr class="context"><td class="ln">246</td><td class="ln">280</td><td class="code"><span class="marker"> </span>    pl_reg #(.WIDTH(146))
+</td></tr>
+<tr class="context"><td class="ln">247</td><td class="ln">281</td><td class="code"><span class="marker"> </span>    EX_MEM
+</td></tr>
+<tr class="delete"><td class="ln">248</td><td class="ln"></td><td class="code"><span class="marker">-</span>    (.clk(~clk), .rst(reset), 
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">282</td><td class="code"><span class="marker">+</span>    (.clk(~clk), .rst(reset), .flush(1&#x27;b0), .stall(1&#x27;b0),
+</td></tr>
+<tr class="context"><td class="ln">249</td><td class="ln">283</td><td class="code"><span class="marker"> </span>    .in(EX_MEM_in), .out(EX_MEM_out));
+</td></tr>
+<tr class="context"><td class="ln">250</td><td class="ln">284</td><td class="code"><span class="marker"> </span>    
+</td></tr>
+<tr class="context"><td class="ln">251</td><td class="ln">285</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -271,7 +305,31 @@</td></tr>
+<tr class="context"><td class="ln">271</td><td class="ln">305</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">272</td><td class="ln">306</td><td class="code"><span class="marker"> </span>    pl_reg #(.WIDTH(136))
+</td></tr>
+<tr class="context"><td class="ln">273</td><td class="ln">307</td><td class="code"><span class="marker"> </span>    MEM_WB
+</td></tr>
+<tr class="delete"><td class="ln">274</td><td class="ln"></td><td class="code"><span class="marker">-</span>    (.clk(~clk), .rst(reset), 
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">308</td><td class="code"><span class="marker">+</span>    (.clk(~clk), .rst(reset), .flush(1&#x27;b0), .stall(1&#x27;b0),
+</td></tr>
+<tr class="context"><td class="ln">275</td><td class="ln">309</td><td class="code"><span class="marker"> </span>    .in(MEM_WB_in), .out(MEM_WB_out));
+</td></tr>
+<tr class="context"><td class="ln">276</td><td class="ln">310</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="delete"><td class="ln">277</td><td class="ln"></td><td class="code"><span class="marker">-</span>endmodule</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">311</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">312</td><td class="code"><span class="marker">+</span>Hazard_Detect U_Hazard_Detect(
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">313</td><td class="code"><span class="marker">+</span>    .IF_ID_rs1(rs1),
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">314</td><td class="code"><span class="marker">+</span>    .IF_ID_rs2(rs2),
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">315</td><td class="code"><span class="marker">+</span>    .ID_EX_rd(EX_rd),
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">316</td><td class="code"><span class="marker">+</span>    .ID_EX_RegWrite(EX_RegWrite),
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">317</td><td class="code"><span class="marker">+</span>    .ID_EX_MemRead(EX_MemRead),
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">318</td><td class="code"><span class="marker">+</span>    .IF_ID_Use_rs2(IF_ID_Use_rs2),
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">319</td><td class="code"><span class="marker">+</span>    .stall(stall)
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">320</td><td class="code"><span class="marker">+</span>);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">321</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">322</td><td class="code"><span class="marker">+</span>Forwarding U_Forwarding(
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">323</td><td class="code"><span class="marker">+</span>    .ID_EX_rs1(EX_rs1),
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">324</td><td class="code"><span class="marker">+</span>    .ID_EX_rs2(EX_rs2),
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">325</td><td class="code"><span class="marker">+</span>    .EX_MEM_rs2(MEM_rs2), 
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">326</td><td class="code"><span class="marker">+</span>    .EX_MEM_rd(MEM_rd),
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">327</td><td class="code"><span class="marker">+</span>    .MEM_WB_rd(WB_rd),
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">328</td><td class="code"><span class="marker">+</span>    .EX_MEM_RegWrite(MEM_RegWrite),
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">329</td><td class="code"><span class="marker">+</span>    .MEM_WB_RegWrite(WB_RegWrite),
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">330</td><td class="code"><span class="marker">+</span>    .ForwardA(ForwardA),
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">331</td><td class="code"><span class="marker">+</span>    .ForwardB(ForwardB),
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">332</td><td class="code"><span class="marker">+</span>    .ForwardMEM(ForwardMEM)
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">333</td><td class="code"><span class="marker">+</span>);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">334</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">335</td><td class="code"><span class="marker">+</span>endmodule
+</td></tr>
+</tbody></table></section>
+<section class="file" id="file-13"><header><div><span class="status modified">modified</span> <strong>pipeline/RF.v</strong></div><div class="numbers">+1 -1</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -22,7 +22,7 @@</td></tr>
+<tr class="context"><td class="ln">22</td><td class="ln">22</td><td class="code"><span class="marker"> </span>      if (RFWr) begin
+</td></tr>
+<tr class="context"><td class="ln">23</td><td class="ln">23</td><td class="code"><span class="marker"> </span>        if(A3 != 5&#x27;b0)begin
+</td></tr>
+<tr class="context"><td class="ln">24</td><td class="ln">24</td><td class="code"><span class="marker"> </span>            rf[A3] &lt;= WD;
+</td></tr>
+<tr class="delete"><td class="ln">25</td><td class="ln"></td><td class="code"><span class="marker">-</span>            //$write(&quot;x%d = %h  &quot;, A3, WD);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">25</td><td class="code"><span class="marker">+</span>            if ($test$plusargs(&quot;TRACE&quot;)) $write(&quot;x%d = %h  &quot;, A3, WD);
+</td></tr>
+<tr class="context"><td class="ln">26</td><td class="ln">26</td><td class="code"><span class="marker"> </span>	      end
+</td></tr>
+<tr class="context"><td class="ln">27</td><td class="ln">27</td><td class="code"><span class="marker"> </span>      end
+</td></tr>
+<tr class="context"><td class="ln">28</td><td class="ln">28</td><td class="code"><span class="marker"> </span>  end
+</td></tr>
+</tbody></table></section>
+<section class="file" id="file-14"><header><div><span class="status modified">modified</span> <strong>pipeline/alu.v</strong></div><div class="numbers">+26 -13</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -1,26 +1,39 @@</td></tr>
+<tr class="context"><td class="ln">1</td><td class="ln">1</td><td class="code"><span class="marker"> </span>`include &quot;ctrl_encode_def.v&quot;
+</td></tr>
+<tr class="context"><td class="ln">2</td><td class="ln">2</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="delete"><td class="ln">3</td><td class="ln"></td><td class="code"><span class="marker">-</span>module alu(A, B, ALUOp, C, Zero);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">3</td><td class="code"><span class="marker">+</span>module alu(A, B, ALUOp, C, Zero, flush);
+</td></tr>
+<tr class="context"><td class="ln">4</td><td class="ln">4</td><td class="code"><span class="marker"> </span>   input  signed [31:0] A, B;
+</td></tr>
+<tr class="context"><td class="ln">5</td><td class="ln">5</td><td class="code"><span class="marker"> </span>   input         [4:0]  ALUOp;
+</td></tr>
+<tr class="context"><td class="ln">6</td><td class="ln">6</td><td class="code"><span class="marker"> </span>   output signed [31:0] C;
+</td></tr>
+<tr class="context"><td class="ln">7</td><td class="ln">7</td><td class="code"><span class="marker"> </span>   output Zero;  //condition flag: set if condition is true for B-type instruction
+</td></tr>
+<tr class="delete"><td class="ln">8</td><td class="ln"></td><td class="code"><span class="marker">-</span>   
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">8</td><td class="code"><span class="marker">+</span>   output reg flush; //branch flag: set if branch is taken
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">9</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="context"><td class="ln">9</td><td class="ln">10</td><td class="code"><span class="marker"> </span>   reg [31:0] C;
+</td></tr>
+<tr class="context"><td class="ln">10</td><td class="ln">11</td><td class="code"><span class="marker"> </span>   integer    i;
+</td></tr>
+<tr class="delete"><td class="ln">11</td><td class="ln"></td><td class="code"><span class="marker">-</span>       
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">12</td><td class="code"><span class="marker">+</span>   
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">13</td><td class="code"><span class="marker">+</span>   initial flush = 1&#x27;b0;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">14</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="context"><td class="ln">12</td><td class="ln">15</td><td class="code"><span class="marker"> </span>   always @( * ) begin
+</td></tr>
+<tr class="context"><td class="ln">13</td><td class="ln">16</td><td class="code"><span class="marker"> </span>      case ( ALUOp )
+</td></tr>
+<tr class="delete"><td class="ln">14</td><td class="ln"></td><td class="code"><span class="marker">-</span>        `ALUOp_lui:C=B;
+</td></tr>
+<tr class="delete"><td class="ln">15</td><td class="ln"></td><td class="code"><span class="marker">-</span>        `ALUOp_add:C=A+B;
+</td></tr>
+<tr class="delete"><td class="ln">16</td><td class="ln"></td><td class="code"><span class="marker">-</span>        `ALUOp_sub:C=A-B;  //and beq
+</td></tr>
+<tr class="delete"><td class="ln">17</td><td class="ln"></td><td class="code"><span class="marker">-</span>        `ALUOp_xor:C=A^B;
+</td></tr>
+<tr class="delete"><td class="ln">18</td><td class="ln"></td><td class="code"><span class="marker">-</span>        `ALUOp_or:C=A|B;
+</td></tr>
+<tr class="delete"><td class="ln">19</td><td class="ln"></td><td class="code"><span class="marker">-</span>        `ALUOp_and:C=A&amp;B;
+</td></tr>
+<tr class="delete"><td class="ln">20</td><td class="ln"></td><td class="code"><span class="marker">-</span>        `ALUOp_sll:C=A&lt;&lt;B;
+</td></tr>
+<tr class="delete"><td class="ln">21</td><td class="ln"></td><td class="code"><span class="marker">-</span>        `ALUOp_srl:C=A&gt;&gt;B;
+</td></tr>
+<tr class="delete"><td class="ln">22</td><td class="ln"></td><td class="code"><span class="marker">-</span>        `ALUOp_sra:C=A&gt;&gt;&gt;B;
+</td></tr>
+<tr class="delete"><td class="ln">23</td><td class="ln"></td><td class="code"><span class="marker">-</span>        default: C=A;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">17</td><td class="code"><span class="marker">+</span>         `ALUOp_lui: begin C = B; flush = 1&#x27;b0; end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">18</td><td class="code"><span class="marker">+</span>         `ALUOp_add: begin C = A + B; flush = 1&#x27;b0; end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">19</td><td class="code"><span class="marker">+</span>         `ALUOp_sub: begin C = A - B; flush = 1&#x27;b0; end  //and beq
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">20</td><td class="code"><span class="marker">+</span>         `ALUOp_xor: begin C = A ^ B; flush = 1&#x27;b0; end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">21</td><td class="code"><span class="marker">+</span>         `ALUOp_or: begin C = A | B; flush = 1&#x27;b0; end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">22</td><td class="code"><span class="marker">+</span>         `ALUOp_and: begin C = A &amp; B; flush = 1&#x27;b0; end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">23</td><td class="code"><span class="marker">+</span>         `ALUOp_sll: begin C = A &lt;&lt; B; flush = 1&#x27;b0; end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">24</td><td class="code"><span class="marker">+</span>         `ALUOp_srl: begin C = A &gt;&gt; B; flush = 1&#x27;b0; end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">25</td><td class="code"><span class="marker">+</span>         `ALUOp_sra: begin C = A &gt;&gt;&gt; B; flush = 1&#x27;b0; end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">26</td><td class="code"><span class="marker">+</span>         `ALUOp_slt: begin C = ($signed(A) &lt; $signed(B)) ? 32&#x27;b1 : 32&#x27;b0; flush = 1&#x27;b0; end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">27</td><td class="code"><span class="marker">+</span>         `ALUOp_sltu: begin C = ($unsigned(A) &lt; $unsigned(B)) ? 32&#x27;b1 : 32&#x27;b0; flush = 1&#x27;b0; end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">28</td><td class="code"><span class="marker">+</span>         `ALUOp_beq: begin C = (A == B) ? 32&#x27;b1 : 32&#x27;b0; flush = (A == B); end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">29</td><td class="code"><span class="marker">+</span>         `ALUOp_bne: begin C = (A != B) ? 32&#x27;b1 : 32&#x27;b0; flush = (A != B); end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">30</td><td class="code"><span class="marker">+</span>         `ALUOp_blt: begin C = (A &lt; B) ? 32&#x27;b1 : 32&#x27;b0; flush = (A &lt; B); end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">31</td><td class="code"><span class="marker">+</span>         `ALUOp_bge: begin C = (A &gt;= B) ? 32&#x27;b1 : 32&#x27;b0; flush = (A &gt;= B); end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">32</td><td class="code"><span class="marker">+</span>         `ALUOp_bltu: begin C = ($unsigned(A) &lt; $unsigned(B)) ? 32&#x27;b1 : 32&#x27;b0; flush = ($unsigned(A) &lt; $unsigned(B)); end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">33</td><td class="code"><span class="marker">+</span>         `ALUOp_bgeu: begin C = ($unsigned(A) &gt;= $unsigned(B)) ? 32&#x27;b1 : 32&#x27;b0; flush = ($unsigned(A) &gt;= $unsigned(B)); end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">34</td><td class="code"><span class="marker">+</span>         `ALUOp_jal: begin C = A; flush = 1&#x27;b1; end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">35</td><td class="code"><span class="marker">+</span>         `ALUOp_jalr: begin C = A + B; flush = 1&#x27;b1; end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">36</td><td class="code"><span class="marker">+</span>         default: begin C = A; flush = 1&#x27;b0; end
+</td></tr>
+<tr class="context"><td class="ln">24</td><td class="ln">37</td><td class="code"><span class="marker"> </span>      endcase
+</td></tr>
+<tr class="context"><td class="ln">25</td><td class="ln">38</td><td class="code"><span class="marker"> </span>   end 
+</td></tr>
+<tr class="context"><td class="ln">26</td><td class="ln">39</td><td class="code"><span class="marker"> </span>   
+</td></tr>
+</tbody></table></section>
+<section class="file" id="file-15"><header><div><span class="status modified">modified</span> <strong>pipeline/ctrl.v</strong></div><div class="numbers">+83 -43</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -17,12 +17,14 @@</td></tr>
+<tr class="context"><td class="ln">17</td><td class="ln">17</td><td class="code"><span class="marker"> </span>   output [5:0] EXTOp;    // control signal to signed extension
+</td></tr>
+<tr class="context"><td class="ln">18</td><td class="ln">18</td><td class="code"><span class="marker"> </span>   output [4:0] ALUOp;    // ALU opertion
+</td></tr>
+<tr class="context"><td class="ln">19</td><td class="ln">19</td><td class="code"><span class="marker"> </span>   output [4:0] NPCOp;    // next pc operation
+</td></tr>
+<tr class="delete"><td class="ln">20</td><td class="ln"></td><td class="code"><span class="marker">-</span>   output       ALUSrc;   // ALU source for B
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">20</td><td class="code"><span class="marker">+</span>   output       ALUSrc;   // ALU source for B 
+</td></tr>
+<tr class="context"><td class="ln">21</td><td class="ln">21</td><td class="code"><span class="marker"> </span>   output [1:0] WDSel;    // (register) write data selection
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">22</td><td class="code"><span class="marker">+</span>   
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">23</td><td class="code"><span class="marker">+</span>   //Op[6]&amp;Op[5]&amp;Op[4]&amp;Op[3]&amp;Op[2]&amp;Op[1]&amp;Op[0];
+</td></tr>
+<tr class="context"><td class="ln">22</td><td class="ln">24</td><td class="code"><span class="marker"> </span>   
+</td></tr>
+<tr class="context"><td class="ln">23</td><td class="ln">25</td><td class="code"><span class="marker"> </span>   //LUI
+</td></tr>
+<tr class="context"><td class="ln">24</td><td class="ln">26</td><td class="code"><span class="marker"> </span>   wire LUI = ~Op[6]&amp;Op[5]&amp;Op[4]&amp;~Op[3]&amp;Op[2]&amp;Op[1]&amp;Op[0];
+</td></tr>
+<tr class="delete"><td class="ln">25</td><td class="ln"></td><td class="code"><span class="marker">-</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">27</td><td class="code"><span class="marker">+</span>      
+</td></tr>
+<tr class="context"><td class="ln">26</td><td class="ln">28</td><td class="code"><span class="marker"> </span>  // r format 0110011
+</td></tr>
+<tr class="context"><td class="ln">27</td><td class="ln">29</td><td class="code"><span class="marker"> </span>    wire rtype  = ~Op[6]&amp;Op[5]&amp;Op[4]&amp;~Op[3]&amp;~Op[2]&amp;Op[1]&amp;Op[0]; //0110011
+</td></tr>
+<tr class="context"><td class="ln">28</td><td class="ln">30</td><td class="code"><span class="marker"> </span>    wire i_add  = rtype&amp; ~Funct7[6]&amp;~Funct7[5]&amp;~Funct7[4]&amp;~Funct7[3]&amp;~Funct7[2]&amp;~Funct7[1]&amp;~Funct7[0]&amp;~Funct3[2]&amp;~Funct3[1]&amp;~Funct3[0]; // add 0000000 000
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -33,24 +35,48 @@</td></tr>
+<tr class="context"><td class="ln">33</td><td class="ln">35</td><td class="code"><span class="marker"> </span>    wire i_sll  = rtype&amp; ~Funct7[6]&amp;~Funct7[5]&amp;~Funct7[4]&amp;~Funct7[3]&amp;~Funct7[2]&amp;~Funct7[1]&amp;~Funct7[0]&amp;~Funct3[2]&amp;~Funct3[1]&amp; Funct3[0]; // sll 0000000 001
+</td></tr>
+<tr class="context"><td class="ln">34</td><td class="ln">36</td><td class="code"><span class="marker"> </span>    wire i_srl  = rtype&amp; ~Funct7[6]&amp;~Funct7[5]&amp;~Funct7[4]&amp;~Funct7[3]&amp;~Funct7[2]&amp;~Funct7[1]&amp;~Funct7[0]&amp; Funct3[2]&amp;~Funct3[1]&amp; Funct3[0]; // srl 0000000 101
+</td></tr>
+<tr class="context"><td class="ln">35</td><td class="ln">37</td><td class="code"><span class="marker"> </span>    wire i_sra  = rtype&amp; ~Funct7[6]&amp; Funct7[5]&amp;~Funct7[4]&amp;~Funct7[3]&amp;~Funct7[2]&amp;~Funct7[1]&amp;~Funct7[0]&amp; Funct3[2]&amp;~Funct3[1]&amp; Funct3[0]; // sra 0100000 101
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">38</td><td class="code"><span class="marker">+</span>    wire i_slt = rtype&amp; ~Funct7[6] &amp; ~Funct7[5] &amp; ~Funct7[4] &amp; ~Funct7[3] &amp; ~Funct7[2] &amp; ~Funct7[1] &amp; ~Funct7[0] &amp; ~Funct3[2] &amp; Funct3[1] &amp; ~Funct3[0]; // slt 0000000 010
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">39</td><td class="code"><span class="marker">+</span>    wire i_sltu = rtype&amp; ~Funct7[6] &amp; ~Funct7[5] &amp; ~Funct7[4] &amp; ~Funct7[3] &amp; ~Funct7[2] &amp; ~Funct7[1] &amp; ~Funct7[0] &amp; ~Funct3[2] &amp; Funct3[1] &amp; Funct3[0]; // sltu 0000000 011
+</td></tr>
+<tr class="context"><td class="ln">36</td><td class="ln">40</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="delete"><td class="ln">37</td><td class="ln"></td><td class="code"><span class="marker">-</span>  // i format load 0000011
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">41</td><td class="code"><span class="marker">+</span> // i format load 0000011
+</td></tr>
+<tr class="context"><td class="ln">38</td><td class="ln">42</td><td class="code"><span class="marker"> </span>    wire itype_l  = ~Op[6]&amp;~Op[5]&amp;~Op[4]&amp;~Op[3]&amp;~Op[2]&amp;Op[1]&amp;Op[0]; //0000011
+</td></tr>
+<tr class="delete"><td class="ln">39</td><td class="ln"></td><td class="code"><span class="marker">-</span>    wire i_lw = itype_l&amp;~Funct3[2]&amp; Funct3[1]&amp;~Funct3[0];//lw 010   
+</td></tr>
+<tr class="delete"><td class="ln">40</td><td class="ln"></td><td class="code"><span class="marker">-</span>    
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">43</td><td class="code"><span class="marker">+</span>    wire i_lw = itype_l&amp;~Funct3[2]&amp; Funct3[1]&amp;~Funct3[0];//lw 010
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">44</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="context"><td class="ln">41</td><td class="ln">45</td><td class="code"><span class="marker"> </span>  // i format 0010011
+</td></tr>
+<tr class="context"><td class="ln">42</td><td class="ln">46</td><td class="code"><span class="marker"> </span>    wire itype_r  = ~Op[6]&amp;~Op[5]&amp;Op[4]&amp;~Op[3]&amp;~Op[2]&amp;Op[1]&amp;Op[0]; //0010011
+</td></tr>
+<tr class="context"><td class="ln">43</td><td class="ln">47</td><td class="code"><span class="marker"> </span>    wire i_addi  =  itype_r&amp; ~Funct3[2]&amp; ~Funct3[1]&amp; ~Funct3[0]; // addi 000
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">48</td><td class="code"><span class="marker">+</span>    wire i_andi = itype_r&amp; Funct3[2] &amp; Funct3[1] &amp; Funct3[0]; // andi 111
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">49</td><td class="code"><span class="marker">+</span>    wire i_ori = itype_r&amp; Funct3[2] &amp; Funct3[1] &amp; ~Funct3[0]; // ori 110
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">50</td><td class="code"><span class="marker">+</span>    wire i_xori = itype_r&amp; Funct3[2] &amp; ~Funct3[1] &amp; ~Funct3[0];// xori 100
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">51</td><td class="code"><span class="marker">+</span>    wire i_srli = itype_r&amp; ~Funct7[6] &amp; ~Funct7[5] &amp; ~Funct7[4] &amp; ~Funct7[3] &amp; ~Funct7[2] &amp; ~Funct7[1] &amp; ~Funct7[0] &amp; Funct3[2] &amp; ~Funct3[1] &amp; Funct3[0];// srli 0000000 101
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">52</td><td class="code"><span class="marker">+</span>    wire i_srai = itype_r&amp; ~Funct7[6] &amp; Funct7[5] &amp; ~Funct7[4] &amp; ~Funct7[3] &amp; ~Funct7[2] &amp; ~Funct7[1] &amp; ~Funct7[0] &amp; Funct3[2] &amp; ~Funct3[1] &amp; Funct3[0];// srai 0100000 101
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">53</td><td class="code"><span class="marker">+</span>    wire i_slli = itype_r&amp; ~Funct7[6] &amp; ~Funct7[5] &amp; ~Funct7[4] &amp; ~Funct7[3] &amp; ~Funct7[2] &amp; ~Funct7[1] &amp; ~Funct7[0] &amp; ~Funct3[2] &amp; ~Funct3[1] &amp; Funct3[0];// slli 0000000 001
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">54</td><td class="code"><span class="marker">+</span>    wire i_slti = itype_r&amp; ~Funct3[2] &amp; Funct3[1] &amp; ~Funct3[0];// slti 010
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">55</td><td class="code"><span class="marker">+</span>    wire i_sltui = itype_r&amp; ~Funct3[2] &amp; Funct3[1] &amp; Funct3[0];// sltui 011
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">56</td><td class="code"><span class="marker">+</span>    	
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">57</td><td class="code"><span class="marker">+</span>  // s format 0100011
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">58</td><td class="code"><span class="marker">+</span>    wire stype  = ~Op[6]&amp;Op[5]&amp;~Op[4]&amp;~Op[3]&amp;~Op[2]&amp;Op[1]&amp;Op[0]; //0100011
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">59</td><td class="code"><span class="marker">+</span>    wire i_sw   =  stype&amp; ~Funct3[2]&amp; Funct3[1]&amp;~Funct3[0]; // sw 010
+</td></tr>
+<tr class="context"><td class="ln">44</td><td class="ln">60</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="delete"><td class="ln">45</td><td class="ln"></td><td class="code"><span class="marker">-</span>  // s format 0100011
+</td></tr>
+<tr class="delete"><td class="ln">46</td><td class="ln"></td><td class="code"><span class="marker">-</span>    wire stype  = ~Op[6]&amp;Op[5]&amp;~Op[4]&amp;~Op[3]&amp;~Op[2]&amp;Op[1]&amp;Op[0];//0100011
+</td></tr>
+<tr class="delete"><td class="ln">47</td><td class="ln"></td><td class="code"><span class="marker">-</span>    wire i_sw   =  stype&amp; ~Funct3[2]&amp; Funct3[1]&amp;~Funct3[0]; // sw 010
+</td></tr>
+<tr class="delete"><td class="ln">48</td><td class="ln"></td><td class="code"><span class="marker">-</span>    
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">61</td><td class="code"><span class="marker">+</span>  // sb format 1100011
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">62</td><td class="code"><span class="marker">+</span>    wire sbtype  = Op[6]&amp;Op[5]&amp;~Op[4]&amp;~Op[3]&amp;~Op[2]&amp;Op[1]&amp;Op[0];//1100011
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">63</td><td class="code"><span class="marker">+</span>    wire i_beq  = sbtype&amp; ~Funct3[2]&amp; ~Funct3[1]&amp;~Funct3[0]; // beq 000
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">64</td><td class="code"><span class="marker">+</span>    wire i_bne = sbtype&amp; ~Funct3[2] &amp; ~Funct3[1] &amp; Funct3[0];// bne 001
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">65</td><td class="code"><span class="marker">+</span>    wire i_blt = sbtype&amp; Funct3[2] &amp; ~Funct3[1] &amp; ~Funct3[0];// blt 100
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">66</td><td class="code"><span class="marker">+</span>    wire i_bge = sbtype&amp; Funct3[2] &amp; ~Funct3[1] &amp; Funct3[0];// bge 101
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">67</td><td class="code"><span class="marker">+</span>    wire i_bltu = sbtype&amp; Funct3[2] &amp; Funct3[1] &amp; ~Funct3[0];// bltu 110
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">68</td><td class="code"><span class="marker">+</span>    wire i_bgeu = sbtype&amp; Funct3[2] &amp; Funct3[1] &amp; Funct3[0];// bgeu 111
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">69</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">70</td><td class="code"><span class="marker">+</span>  // j format 1101111
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">71</td><td class="code"><span class="marker">+</span>    wire i_jal  = Op[6]&amp; Op[5]&amp;~Op[4]&amp; Op[3]&amp; Op[2]&amp; Op[1]&amp; Op[0];  // jal 1101111
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">72</td><td class="code"><span class="marker">+</span>    // jalr 1100111 000
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">73</td><td class="code"><span class="marker">+</span>    wire i_jalr = Op[6] &amp; Op[5] &amp; ~Op[4] &amp; ~Op[3] &amp; Op[2] &amp; Op[1] &amp; Op[0] &amp; ~Funct3[2] &amp; ~Funct3[1] &amp; ~Funct3[0];
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">74</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="context"><td class="ln">49</td><td class="ln">75</td><td class="code"><span class="marker"> </span>  // generate control signals
+</td></tr>
+<tr class="delete"><td class="ln">50</td><td class="ln"></td><td class="code"><span class="marker">-</span>  assign RegWrite   = rtype | itype_r | LUI | itype_l; // register write
+</td></tr>
+<tr class="delete"><td class="ln">51</td><td class="ln"></td><td class="code"><span class="marker">-</span>  assign MemWrite   = stype;                // memory write
+</td></tr>
+<tr class="delete"><td class="ln">52</td><td class="ln"></td><td class="code"><span class="marker">-</span>  assign MemRead    = itype_l;              // memory read
+</td></tr>
+<tr class="delete"><td class="ln">53</td><td class="ln"></td><td class="code"><span class="marker">-</span>  assign ALUSrc     = itype_r | stype | LUI | itype_l;   // ALU B is from instruction immediate
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">76</td><td class="code"><span class="marker">+</span>  assign RegWrite   = rtype | itype_r | LUI | itype_l | i_jal | i_jalr; // register write
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">77</td><td class="code"><span class="marker">+</span>  assign MemWrite   = stype;                           // memory write
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">78</td><td class="code"><span class="marker">+</span>  assign MemRead    = itype_l;                        // memory read
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">79</td><td class="code"><span class="marker">+</span>  assign ALUSrc     = itype_r | LUI | itype_l | stype | i_jalr | i_jal; // ALU B is from instruction immediate
+</td></tr>
+<tr class="context"><td class="ln">54</td><td class="ln">80</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">55</td><td class="ln">81</td><td class="code"><span class="marker"> </span>  // signed extension
+</td></tr>
+<tr class="context"><td class="ln">56</td><td class="ln">82</td><td class="code"><span class="marker"> </span>  // EXT_CTRL_ITYPE_SHAMT 6&#x27;b100000
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -59,41 +85,55 @@</td></tr>
+<tr class="context"><td class="ln">59</td><td class="ln">85</td><td class="code"><span class="marker"> </span>  // EXT_CTRL_BTYPE	      6&#x27;b000100
+</td></tr>
+<tr class="context"><td class="ln">60</td><td class="ln">86</td><td class="code"><span class="marker"> </span>  // EXT_CTRL_UTYPE	      6&#x27;b000010
+</td></tr>
+<tr class="context"><td class="ln">61</td><td class="ln">87</td><td class="code"><span class="marker"> </span>  // EXT_CTRL_JTYPE	      6&#x27;b000001
+</td></tr>
+<tr class="delete"><td class="ln">62</td><td class="ln"></td><td class="code"><span class="marker">-</span>  assign EXTOp[5]    = 0;
+</td></tr>
+<tr class="delete"><td class="ln">63</td><td class="ln"></td><td class="code"><span class="marker">-</span>  assign EXTOp[4]    = i_addi | itype_l;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">88</td><td class="code"><span class="marker">+</span>  assign EXTOp[5]    = i_slli | i_srai | i_srli;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">89</td><td class="code"><span class="marker">+</span>  assign EXTOp[4]    = i_addi | itype_l | i_andi | i_slti | i_sltui | i_ori | i_xori | i_jalr;
+</td></tr>
+<tr class="context"><td class="ln">64</td><td class="ln">90</td><td class="code"><span class="marker"> </span>  assign EXTOp[3]    = stype; 
+</td></tr>
+<tr class="delete"><td class="ln">65</td><td class="ln"></td><td class="code"><span class="marker">-</span>  assign EXTOp[2]    = 0; 
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">91</td><td class="code"><span class="marker">+</span>  assign EXTOp[2]    = sbtype; 
+</td></tr>
+<tr class="context"><td class="ln">66</td><td class="ln">92</td><td class="code"><span class="marker"> </span>  assign EXTOp[1]    = LUI;
+</td></tr>
+<tr class="delete"><td class="ln">67</td><td class="ln"></td><td class="code"><span class="marker">-</span>  assign EXTOp[0]    = 0;         
+</td></tr>
+<tr class="delete"><td class="ln">68</td><td class="ln"></td><td class="code"><span class="marker">-</span>    
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">93</td><td class="code"><span class="marker">+</span>  assign EXTOp[0]    = i_jal;        
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">94</td><td class="code"><span class="marker">+</span>  
+</td></tr>
+<tr class="context"><td class="ln">69</td><td class="ln">95</td><td class="code"><span class="marker"> </span>  // WDSel_FromALU 2&#x27;b00
+</td></tr>
+<tr class="context"><td class="ln">70</td><td class="ln">96</td><td class="code"><span class="marker"> </span>  // WDSel_FromMEM 2&#x27;b01
+</td></tr>
+<tr class="context"><td class="ln">71</td><td class="ln">97</td><td class="code"><span class="marker"> </span>  // WDSel_FromPC  2&#x27;b10 
+</td></tr>
+<tr class="delete"><td class="ln">72</td><td class="ln"></td><td class="code"><span class="marker">-</span>    assign WDSel[1] = 0;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">98</td><td class="code"><span class="marker">+</span>    assign WDSel[1] = i_jal | i_jalr;
+</td></tr>
+<tr class="context"><td class="ln">73</td><td class="ln">99</td><td class="code"><span class="marker"> </span>    assign WDSel[0] = itype_l;
+</td></tr>
+<tr class="context"><td class="ln">74</td><td class="ln">100</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="delete"><td class="ln">75</td><td class="ln"></td><td class="code"><span class="marker">-</span>// NPC_PLUS4      5&#x27;b00000
+</td></tr>
+<tr class="delete"><td class="ln">76</td><td class="ln"></td><td class="code"><span class="marker">-</span>// NPC_BRANCH     5&#x27;b00001
+</td></tr>
+<tr class="delete"><td class="ln">77</td><td class="ln"></td><td class="code"><span class="marker">-</span>// NPC_JUMP       5&#x27;b00010
+</td></tr>
+<tr class="delete"><td class="ln">78</td><td class="ln"></td><td class="code"><span class="marker">-</span>// NPC_JALR       5&#x27;b00100
+</td></tr>
+<tr class="delete"><td class="ln">79</td><td class="ln"></td><td class="code"><span class="marker">-</span>    assign NPCOp[2] = 0;
+</td></tr>
+<tr class="delete"><td class="ln">80</td><td class="ln"></td><td class="code"><span class="marker">-</span>    assign NPCOp[1] = 0;
+</td></tr>
+<tr class="delete"><td class="ln">81</td><td class="ln"></td><td class="code"><span class="marker">-</span>    assign NPCOp[0] = 0;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">101</td><td class="code"><span class="marker">+</span>  // NPC_PLUS4   3&#x27;b000
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">102</td><td class="code"><span class="marker">+</span>  // NPC_BRANCH  3&#x27;b001
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">103</td><td class="code"><span class="marker">+</span>  // NPC_JUMP    3&#x27;b010
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">104</td><td class="code"><span class="marker">+</span>  // NPC_JALR	   3&#x27;b100
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">105</td><td class="code"><span class="marker">+</span>    assign NPCOp[4] = 0;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">106</td><td class="code"><span class="marker">+</span>    assign NPCOp[3] = 0;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">107</td><td class="code"><span class="marker">+</span>    assign NPCOp[2] = i_jalr;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">108</td><td class="code"><span class="marker">+</span>    assign NPCOp[1] = i_jal;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">109</td><td class="code"><span class="marker">+</span>    assign NPCOp[0] = sbtype;
+</td></tr>
+<tr class="context"><td class="ln">82</td><td class="ln">110</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="delete"><td class="ln">83</td><td class="ln"></td><td class="code"><span class="marker">-</span>// ALUOp_nop 5&#x27;b00000
+</td></tr>
+<tr class="delete"><td class="ln">84</td><td class="ln"></td><td class="code"><span class="marker">-</span>// ALUOp_lui 5&#x27;b00001
+</td></tr>
+<tr class="delete"><td class="ln">85</td><td class="ln"></td><td class="code"><span class="marker">-</span>// ALUOp_add 5&#x27;b00011
+</td></tr>
+<tr class="delete"><td class="ln">86</td><td class="ln"></td><td class="code"><span class="marker">-</span>// ALUOp_sub 5&#x27;b00100
+</td></tr>
+<tr class="delete"><td class="ln">87</td><td class="ln"></td><td class="code"><span class="marker">-</span>// ALUOp_xor 5&#x27;b01100
+</td></tr>
+<tr class="delete"><td class="ln">88</td><td class="ln"></td><td class="code"><span class="marker">-</span>// ALUOp_or 5&#x27;b01101
+</td></tr>
+<tr class="delete"><td class="ln">89</td><td class="ln"></td><td class="code"><span class="marker">-</span>// ALUOp_and 5&#x27;b01110
+</td></tr>
+<tr class="delete"><td class="ln">90</td><td class="ln"></td><td class="code"><span class="marker">-</span>// ALUOp_sll 5&#x27;b01111
+</td></tr>
+<tr class="delete"><td class="ln">91</td><td class="ln"></td><td class="code"><span class="marker">-</span>// ALUOp_srl 5&#x27;b10000
+</td></tr>
+<tr class="delete"><td class="ln">92</td><td class="ln"></td><td class="code"><span class="marker">-</span>// ALUOp_sra 5&#x27;b10001
+</td></tr>
+<tr class="delete"><td class="ln">93</td><td class="ln"></td><td class="code"><span class="marker">-</span>    assign ALUOp[4] = i_srl | i_sra;
+</td></tr>
+<tr class="delete"><td class="ln">94</td><td class="ln"></td><td class="code"><span class="marker">-</span>    assign ALUOp[3] = i_and | i_or | i_sll | i_xor;
+</td></tr>
+<tr class="delete"><td class="ln">95</td><td class="ln"></td><td class="code"><span class="marker">-</span>    assign ALUOp[2] = i_and | i_or | i_sub | i_sll | i_xor;
+</td></tr>
+<tr class="delete"><td class="ln">96</td><td class="ln"></td><td class="code"><span class="marker">-</span>    assign ALUOp[1] = i_addi | i_add | i_and | i_sll | itype_l | stype ;
+</td></tr>
+<tr class="delete"><td class="ln">97</td><td class="ln"></td><td class="code"><span class="marker">-</span>	  assign ALUOp[0] = i_addi | i_add | i_or | LUI | i_sll | i_sra | itype_l | stype ;
+</td></tr>
+<tr class="delete"><td class="ln">98</td><td class="ln"></td><td class="code"><span class="marker">-</span>	
+</td></tr>
+<tr class="delete"><td class="ln">99</td><td class="ln"></td><td class="code"><span class="marker">-</span>endmodule
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">111</td><td class="code"><span class="marker">+</span>// `define ALUOp_nop 5&#x27;b00000
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">112</td><td class="code"><span class="marker">+</span>// `define ALUOp_lui 5&#x27;b00001
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">113</td><td class="code"><span class="marker">+</span>// `define ALUOp_auipc 5&#x27;b00010
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">114</td><td class="code"><span class="marker">+</span>// `define ALUOp_add 5&#x27;b00011
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">115</td><td class="code"><span class="marker">+</span>// `define ALUOp_sub 5&#x27;b00100
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">116</td><td class="code"><span class="marker">+</span>// `define ALUOp_bne 5&#x27;b00101
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">117</td><td class="code"><span class="marker">+</span>// `define ALUOp_blt 5&#x27;b00110
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">118</td><td class="code"><span class="marker">+</span>// `define ALUOp_bge 5&#x27;b00111
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">119</td><td class="code"><span class="marker">+</span>// `define ALUOp_bltu 5&#x27;b01000
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">120</td><td class="code"><span class="marker">+</span>// `define ALUOp_bgeu 5&#x27;b01001
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">121</td><td class="code"><span class="marker">+</span>// `define ALUOp_slt 5&#x27;b01010
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">122</td><td class="code"><span class="marker">+</span>// `define ALUOp_sltu 5&#x27;b01011
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">123</td><td class="code"><span class="marker">+</span>// `define ALUOp_xor 5&#x27;b01100
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">124</td><td class="code"><span class="marker">+</span>// `define ALUOp_or 5&#x27;b01101
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">125</td><td class="code"><span class="marker">+</span>// `define ALUOp_and 5&#x27;b01110
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">126</td><td class="code"><span class="marker">+</span>// `define ALUOp_sll 5&#x27;b01111
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">127</td><td class="code"><span class="marker">+</span>// `define ALUOp_srl 5&#x27;b10000
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">128</td><td class="code"><span class="marker">+</span>// `define ALUOp_sra 5&#x27;b10001
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">129</td><td class="code"><span class="marker">+</span>// `define ALUOp_beq 5&#x27;b10100
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">130</td><td class="code"><span class="marker">+</span>// `define ALUOp_jal 5&#x27;b11000
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">131</td><td class="code"><span class="marker">+</span>// `define ALUOp_jalr 5&#x27;b11011
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">132</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">133</td><td class="code"><span class="marker">+</span>    assign ALUOp[4] = i_srl | i_sra | i_srli | i_srai | i_beq | i_jal | i_jalr;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">134</td><td class="code"><span class="marker">+</span>    assign ALUOp[3] = i_and | i_andi | i_or | i_ori | i_sll| i_slli | i_xor | i_xori | i_slt | i_sltu | i_slti | i_sltui | i_bltu | i_bgeu | i_jal | i_jalr;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">135</td><td class="code"><span class="marker">+</span>    assign ALUOp[2] = i_and | i_andi| i_or | i_ori | i_sub | i_beq | i_sll | i_slli | i_xor | i_xori | i_beq | i_bne | i_blt | i_bge;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">136</td><td class="code"><span class="marker">+</span>    assign ALUOp[1] = i_addi | i_add | i_and | i_andi | i_sll | i_slli | itype_l | stype | i_slt | i_sltu | i_slti | i_sltui | i_jalr | i_blt | i_bge;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">137</td><td class="code"><span class="marker">+</span>	  assign ALUOp[0] = i_addi | i_add | i_or | i_ori | LUI | i_sll | i_slli | i_sra | i_srai | itype_l | stype | i_sltu | i_sltui | i_jalr | i_bne | i_bge | i_bgeu;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">138</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">139</td><td class="code"><span class="marker">+</span>endmodule</td></tr>
+</tbody></table></section>
+<section class="file" id="file-16"><header><div><span class="status modified">modified</span> <strong>pipeline/ctrl_encode_def.v</strong></div><div class="numbers">+3 -0</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -45,6 +45,9 @@</td></tr>
+<tr class="context"><td class="ln">45</td><td class="ln">45</td><td class="code"><span class="marker"> </span>`define ALUOp_sll 5&#x27;b01111
+</td></tr>
+<tr class="context"><td class="ln">46</td><td class="ln">46</td><td class="code"><span class="marker"> </span>`define ALUOp_srl 5&#x27;b10000
+</td></tr>
+<tr class="context"><td class="ln">47</td><td class="ln">47</td><td class="code"><span class="marker"> </span>`define ALUOp_sra 5&#x27;b10001
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">48</td><td class="code"><span class="marker">+</span>`define ALUOp_beq 5&#x27;b10100
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">49</td><td class="code"><span class="marker">+</span>`define ALUOp_jal 5&#x27;b11000
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">50</td><td class="code"><span class="marker">+</span>`define ALUOp_jalr 5&#x27;b11011
+</td></tr>
+<tr class="context"><td class="ln">48</td><td class="ln">51</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">49</td><td class="ln">52</td><td class="code"><span class="marker"> </span>`define dm_word 3&#x27;b000
+</td></tr>
+<tr class="context"><td class="ln">50</td><td class="ln">53</td><td class="code"><span class="marker"> </span>`define dm_halfword 3&#x27;b001
+</td></tr>
+</tbody></table></section>
+<section class="file" id="file-17"><header><div><span class="status modified">modified</span> <strong>pipeline/dm.v</strong></div><div class="numbers">+1 -1</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -13,7 +13,7 @@</td></tr>
+<tr class="context"><td class="ln">13</td><td class="ln">13</td><td class="code"><span class="marker"> </span>   always @(posedge clk)
+</td></tr>
+<tr class="context"><td class="ln">14</td><td class="ln">14</td><td class="code"><span class="marker"> </span>      if (DMWr) begin
+</td></tr>
+<tr class="context"><td class="ln">15</td><td class="ln">15</td><td class="code"><span class="marker"> </span>          dmem[addr[8:2]] &lt;= din;
+</td></tr>
+<tr class="delete"><td class="ln">16</td><td class="ln"></td><td class="code"><span class="marker">-</span>          $write(&quot; memaddr = %h, memdata = %h \n&quot;, addr[31:0], din);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">16</td><td class="code"><span class="marker">+</span>          if ($test$plusargs(&quot;TRACE&quot;)) $write(&quot; memaddr = %h, memdata = %h \n&quot;, addr[31:0], din);
+</td></tr>
+<tr class="context"><td class="ln">17</td><td class="ln">17</td><td class="code"><span class="marker"> </span>      end
+</td></tr>
+<tr class="context"><td class="ln">18</td><td class="ln">18</td><td class="code"><span class="marker"> </span>   
+</td></tr>
+<tr class="context"><td class="ln">19</td><td class="ln">19</td><td class="code"><span class="marker"> </span>   //load
+</td></tr>
+</tbody></table></section>
+<section class="file" id="file-18"><header><div><span class="status added">added</span> <strong>pipeline/hazard_handler.v</strong></div><div class="numbers">+70 -0</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -0,0 +1,70 @@</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">1</td><td class="code"><span class="marker">+</span>module Hazard_Detect(
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">2</td><td class="code"><span class="marker">+</span>    input [4:0] IF_ID_rs1, IF_ID_rs2,  // IF/ID阶段的源寄存器
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">3</td><td class="code"><span class="marker">+</span>    input [4:0] ID_EX_rd,              // ID/EX阶段的目的寄存器
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">4</td><td class="code"><span class="marker">+</span>    input ID_EX_RegWrite,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">5</td><td class="code"><span class="marker">+</span>    input ID_EX_MemRead,               // ID/EX阶段是否为load
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">6</td><td class="code"><span class="marker">+</span>    input IF_ID_Use_rs2,               // IF/ID指令是否在EX阶段使用rs2
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">7</td><td class="code"><span class="marker">+</span>    output reg stall
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">8</td><td class="code"><span class="marker">+</span>);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">9</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">10</td><td class="code"><span class="marker">+</span>always @(*) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">11</td><td class="code"><span class="marker">+</span>    stall = 1&#x27;b0;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">12</td><td class="code"><span class="marker">+</span>    // 只对真正的 load-use 冒险停顿
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">13</td><td class="code"><span class="marker">+</span>    if (ID_EX_MemRead &amp;&amp; ID_EX_RegWrite &amp;&amp; (ID_EX_rd != 0) &amp;&amp;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">14</td><td class="code"><span class="marker">+</span>        ((ID_EX_rd == IF_ID_rs1) ||
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">15</td><td class="code"><span class="marker">+</span>         (IF_ID_Use_rs2 &amp;&amp; (ID_EX_rd == IF_ID_rs2)))) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">16</td><td class="code"><span class="marker">+</span>        stall = 1&#x27;b1;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">17</td><td class="code"><span class="marker">+</span>    end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">18</td><td class="code"><span class="marker">+</span>end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">19</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">20</td><td class="code"><span class="marker">+</span>endmodule
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">21</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">22</td><td class="code"><span class="marker">+</span>module Forwarding(
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">23</td><td class="code"><span class="marker">+</span>    input [4:0] ID_EX_rs1,    // ID/EX阶段的rs1
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">24</td><td class="code"><span class="marker">+</span>    input [4:0] ID_EX_rs2,    // ID/EX阶段的rs2
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">25</td><td class="code"><span class="marker">+</span>    input [4:0] EX_MEM_rs2,    // EX/MEM阶段的rs2（sw写内存的数据源寄存器）
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">26</td><td class="code"><span class="marker">+</span>    input [4:0] EX_MEM_rd,    // EX/MEM阶段的rd
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">27</td><td class="code"><span class="marker">+</span>    input [4:0] MEM_WB_rd,    // MEM/WB阶段的rd
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">28</td><td class="code"><span class="marker">+</span>    input EX_MEM_RegWrite,    // EX/MEM阶段的寄存器写使能
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">29</td><td class="code"><span class="marker">+</span>    input MEM_WB_RegWrite,    // MEM/WB阶段的寄存器写使能
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">30</td><td class="code"><span class="marker">+</span>    output reg [1:0] ForwardA, // ALU输入A的前递选择
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">31</td><td class="code"><span class="marker">+</span>    output reg [1:0] ForwardB,  // ALU输入B的前递选择
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">32</td><td class="code"><span class="marker">+</span>    output reg ForwardMEM      // 写内存时源寄存器数据的转发（sw）
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">33</td><td class="code"><span class="marker">+</span>);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">34</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">35</td><td class="code"><span class="marker">+</span>// ForwardA控制逻辑
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">36</td><td class="code"><span class="marker">+</span>always @(*) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">37</td><td class="code"><span class="marker">+</span>    ForwardA = 2&#x27;b00; // 默认值：无前递
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">38</td><td class="code"><span class="marker">+</span>    
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">39</td><td class="code"><span class="marker">+</span>    // 优先级1：EX/MEM阶段前递（最近的计算结果）
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">40</td><td class="code"><span class="marker">+</span>    if (EX_MEM_RegWrite &amp;&amp; (EX_MEM_rd != 0) &amp;&amp; (EX_MEM_rd == ID_EX_rs1)) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">41</td><td class="code"><span class="marker">+</span>        ForwardA = 2&#x27;b10; // EX/MEM -&gt; EX
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">42</td><td class="code"><span class="marker">+</span>    end 
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">43</td><td class="code"><span class="marker">+</span>    // 优先级2：MEM/WB阶段前递（较早的结果）
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">44</td><td class="code"><span class="marker">+</span>    else if (MEM_WB_RegWrite &amp;&amp; (MEM_WB_rd != 0) &amp;&amp; (MEM_WB_rd == ID_EX_rs1)) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">45</td><td class="code"><span class="marker">+</span>        ForwardA = 2&#x27;b01; // MEM/WB -&gt; EX （此时需要一次stall）
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">46</td><td class="code"><span class="marker">+</span>    end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">47</td><td class="code"><span class="marker">+</span>end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">48</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">49</td><td class="code"><span class="marker">+</span>// ForwardB控制逻辑
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">50</td><td class="code"><span class="marker">+</span>always @(*) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">51</td><td class="code"><span class="marker">+</span>    ForwardB = 2&#x27;b00; // 默认值：无前递
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">52</td><td class="code"><span class="marker">+</span>    
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">53</td><td class="code"><span class="marker">+</span>    if (EX_MEM_RegWrite &amp;&amp; (EX_MEM_rd != 0) &amp;&amp; (EX_MEM_rd == ID_EX_rs2)) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">54</td><td class="code"><span class="marker">+</span>        ForwardB = 2&#x27;b10; 
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">55</td><td class="code"><span class="marker">+</span>    end 
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">56</td><td class="code"><span class="marker">+</span>    else if (MEM_WB_RegWrite &amp;&amp; (MEM_WB_rd != 0) &amp;&amp; (MEM_WB_rd == ID_EX_rs2)) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">57</td><td class="code"><span class="marker">+</span>        ForwardB = 2&#x27;b01;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">58</td><td class="code"><span class="marker">+</span>    end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">59</td><td class="code"><span class="marker">+</span>end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">60</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">61</td><td class="code"><span class="marker">+</span>// MEM/WB -&gt; MEM：给store指令写内存的数据做旁路
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">62</td><td class="code"><span class="marker">+</span>always @(*) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">63</td><td class="code"><span class="marker">+</span>    ForwardMEM = 1&#x27;b0;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">64</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">65</td><td class="code"><span class="marker">+</span>    if (MEM_WB_RegWrite &amp;&amp; (MEM_WB_rd != 0) &amp;&amp; (MEM_WB_rd == EX_MEM_rs2)) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">66</td><td class="code"><span class="marker">+</span>        ForwardMEM = 1&#x27;b1;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">67</td><td class="code"><span class="marker">+</span>    end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">68</td><td class="code"><span class="marker">+</span>end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">69</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">70</td><td class="code"><span class="marker">+</span>endmodule</td></tr>
+</tbody></table></section>
+<section class="file" id="file-19"><header><div><span class="status modified">modified</span> <strong>pipeline/pl_reg.v</strong></div><div class="numbers">+7 -5</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -1,15 +1,17 @@</td></tr>
+<tr class="context"><td class="ln">1</td><td class="ln">1</td><td class="code"><span class="marker"> </span>module pl_reg #(parameter WIDTH = 32)(
+</td></tr>
+<tr class="delete"><td class="ln">2</td><td class="ln"></td><td class="code"><span class="marker">-</span>    input clk, rst, 
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">2</td><td class="code"><span class="marker">+</span>    input clk, rst, flush, stall,
+</td></tr>
+<tr class="context"><td class="ln">3</td><td class="ln">3</td><td class="code"><span class="marker"> </span>    input [WIDTH-1:0] in,
+</td></tr>
+<tr class="context"><td class="ln">4</td><td class="ln">4</td><td class="code"><span class="marker"> </span>    output reg [WIDTH-1:0] out
+</td></tr>
+<tr class="context"><td class="ln">5</td><td class="ln">5</td><td class="code"><span class="marker"> </span>    );
+</td></tr>
+<tr class="context"><td class="ln">6</td><td class="ln">6</td><td class="code"><span class="marker"> </span>    
+</td></tr>
+<tr class="context"><td class="ln">7</td><td class="ln">7</td><td class="code"><span class="marker"> </span>    always@(posedge clk, posedge rst)
+</td></tr>
+<tr class="context"><td class="ln">8</td><td class="ln">8</td><td class="code"><span class="marker"> </span>      begin
+</td></tr>
+<tr class="delete"><td class="ln">9</td><td class="ln"></td><td class="code"><span class="marker">-</span>          if(rst)
+</td></tr>
+<tr class="delete"><td class="ln">10</td><td class="ln"></td><td class="code"><span class="marker">-</span>              out &lt;= 0;
+</td></tr>
+<tr class="delete"><td class="ln">11</td><td class="ln"></td><td class="code"><span class="marker">-</span>          else 
+</td></tr>
+<tr class="delete"><td class="ln">12</td><td class="ln"></td><td class="code"><span class="marker">-</span>              out &lt;= in;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">9</td><td class="code"><span class="marker">+</span>            if(rst)
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">10</td><td class="code"><span class="marker">+</span>                out &lt;= 0;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">11</td><td class="code"><span class="marker">+</span>            else if(flush)      // 冲刷流水线
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">12</td><td class="code"><span class="marker">+</span>                out &lt;= 0;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">13</td><td class="code"><span class="marker">+</span>            else if(!stall)     // 非阻塞则继续
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">14</td><td class="code"><span class="marker">+</span>                out &lt;= in;
+</td></tr>
+<tr class="context"><td class="ln">13</td><td class="ln">15</td><td class="code"><span class="marker"> </span>      end
+</td></tr>
+<tr class="context"><td class="ln">14</td><td class="ln">16</td><td class="code"><span class="marker"> </span>    
+</td></tr>
+<tr class="context"><td class="ln">15</td><td class="ln">17</td><td class="code"><span class="marker"> </span>endmodule
+</td></tr>
+</tbody></table></section>
+<section class="file" id="file-20"><header><div><span class="status modified">modified</span> <strong>pipeline/plcomp_tb.v</strong></div><div class="numbers">+82 -7</div></header><table><tbody>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -1,16 +1,61 @@</td></tr>
+<tr class="context"><td class="ln">1</td><td class="ln">1</td><td class="code"><span class="marker"> </span>`timescale 1ns/1ns 
+</td></tr>
+<tr class="context"><td class="ln">2</td><td class="ln">2</td><td class="code"><span class="marker"> </span>module plcomp_tb();
+</td></tr>
+<tr class="context"><td class="ln">3</td><td class="ln">3</td><td class="code"><span class="marker"> </span>  reg   clk, rstn;
+</td></tr>
+<tr class="delete"><td class="ln">4</td><td class="ln"></td><td class="code"><span class="marker">-</span>  integer i=0;  //for debug
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">4</td><td class="code"><span class="marker">+</span>  reg [1023:0] program_file;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">5</td><td class="code"><span class="marker">+</span>  integer cycle;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">6</td><td class="code"><span class="marker">+</span>  integer max_cycles;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">7</td><td class="code"><span class="marker">+</span>  integer program_words;
+</td></tr>
+<tr class="context"><td class="ln">5</td><td class="ln">8</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="context"><td class="ln">6</td><td class="ln">9</td><td class="code"><span class="marker"> </span>  // instantiation of plcomp
+</td></tr>
+<tr class="context"><td class="ln">7</td><td class="ln">10</td><td class="code"><span class="marker"> </span>  plcomp plcomp(clk, rstn);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">11</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">12</td><td class="code"><span class="marker">+</span>  task print_summary;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">13</td><td class="code"><span class="marker">+</span>    begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">14</td><td class="code"><span class="marker">+</span>      $display(&quot;&quot;);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">15</td><td class="code"><span class="marker">+</span>      $display(&quot;============ Pipeline CPU summary ============&quot;);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">16</td><td class="code"><span class="marker">+</span>      $display(&quot;program = %0s&quot;, program_file);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">17</td><td class="code"><span class="marker">+</span>      $display(&quot;cycles  = %0d&quot;, cycle);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">18</td><td class="code"><span class="marker">+</span>      $display(&quot;key registers:&quot;);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">19</td><td class="code"><span class="marker">+</span>      $display(&quot;x5  = %h   x6  = %h   x7  = %h   x8  = %h&quot;,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">20</td><td class="code"><span class="marker">+</span>               plcomp.U_PLCPU.U_RF.rf[5], plcomp.U_PLCPU.U_RF.rf[6],
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">21</td><td class="code"><span class="marker">+</span>               plcomp.U_PLCPU.U_RF.rf[7], plcomp.U_PLCPU.U_RF.rf[8]);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">22</td><td class="code"><span class="marker">+</span>      $display(&quot;x9  = %h   x10 = %h   x18 = %h   x19 = %h&quot;,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">23</td><td class="code"><span class="marker">+</span>               plcomp.U_PLCPU.U_RF.rf[9], plcomp.U_PLCPU.U_RF.rf[10],
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">24</td><td class="code"><span class="marker">+</span>               plcomp.U_PLCPU.U_RF.rf[18], plcomp.U_PLCPU.U_RF.rf[19]);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">25</td><td class="code"><span class="marker">+</span>      $display(&quot;x20 = %h   x21 = %h   x22 = %h   x23 = %h&quot;,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">26</td><td class="code"><span class="marker">+</span>               plcomp.U_PLCPU.U_RF.rf[20], plcomp.U_PLCPU.U_RF.rf[21],
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">27</td><td class="code"><span class="marker">+</span>               plcomp.U_PLCPU.U_RF.rf[22], plcomp.U_PLCPU.U_RF.rf[23]);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">28</td><td class="code"><span class="marker">+</span>      $display(&quot;x25 = %h   x26 = %h   x27 = %h   x28 = %h   x29 = %h&quot;,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">29</td><td class="code"><span class="marker">+</span>               plcomp.U_PLCPU.U_RF.rf[25], plcomp.U_PLCPU.U_RF.rf[26],
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">30</td><td class="code"><span class="marker">+</span>               plcomp.U_PLCPU.U_RF.rf[27], plcomp.U_PLCPU.U_RF.rf[28],
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">31</td><td class="code"><span class="marker">+</span>               plcomp.U_PLCPU.U_RF.rf[29]);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">32</td><td class="code"><span class="marker">+</span>      $display(&quot;data memory:&quot;);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">33</td><td class="code"><span class="marker">+</span>      $display(&quot;mem[0x000] = %h   mem[0x004] = %h   mem[0x008] = %h&quot;,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">34</td><td class="code"><span class="marker">+</span>               plcomp.U_DM.dmem[0], plcomp.U_DM.dmem[1], plcomp.U_DM.dmem[2]);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">35</td><td class="code"><span class="marker">+</span>      $display(&quot;sort input  mem[0x180] = %h&quot;, plcomp.U_DM.dmem[96]);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">36</td><td class="code"><span class="marker">+</span>      $display(&quot;sort output mem[0x184] = %h&quot;, plcomp.U_DM.dmem[97]);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">37</td><td class="code"><span class="marker">+</span>      $display(&quot;==============================================&quot;);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">38</td><td class="code"><span class="marker">+</span>    end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">39</td><td class="code"><span class="marker">+</span>  endtask
+</td></tr>
+<tr class="context"><td class="ln">8</td><td class="ln">40</td><td class="code"><span class="marker"> </span>  
+</td></tr>
+<tr class="context"><td class="ln">9</td><td class="ln">41</td><td class="code"><span class="marker"> </span>  initial begin
+</td></tr>
+<tr class="delete"><td class="ln">10</td><td class="ln"></td><td class="code"><span class="marker">-</span>    // input instructions for simulation
+</td></tr>
+<tr class="delete"><td class="ln">11</td><td class="ln"></td><td class="code"><span class="marker">-</span>    $readmemh(&quot;rv32_pl_sim.dat&quot;, plcomp.U_imem.RAM); //( 21 ins-25cycles )
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">42</td><td class="code"><span class="marker">+</span>    if (!$value$plusargs(&quot;PROGRAM=%s&quot;, program_file))
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">43</td><td class="code"><span class="marker">+</span>      program_file = &quot;Test_30_Instr.dat&quot;;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">44</td><td class="code"><span class="marker">+</span>    if (!$value$plusargs(&quot;MAX_CYCLES=%d&quot;, max_cycles))
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">45</td><td class="code"><span class="marker">+</span>      max_cycles = 800;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">46</td><td class="code"><span class="marker">+</span>
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">47</td><td class="code"><span class="marker">+</span>    $display(&quot;[PL] load program: %0s&quot;, program_file);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">48</td><td class="code"><span class="marker">+</span>    if ($value$plusargs(&quot;PROGRAM_WORDS=%d&quot;, program_words))
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">49</td><td class="code"><span class="marker">+</span>      $readmemh(program_file, plcomp.U_imem.RAM, 0, program_words - 1);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">50</td><td class="code"><span class="marker">+</span>    else
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">51</td><td class="code"><span class="marker">+</span>      $readmemh(program_file, plcomp.U_imem.RAM);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">52</td><td class="code"><span class="marker">+</span>    if ($test$plusargs(&quot;DETAIL&quot;)) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">53</td><td class="code"><span class="marker">+</span>      $display(&quot;cycle | IF_PC    | IF_instr | st fl FA FB | MEM w/r DM_addr  DM_wdata DM_rdata | WB we rd  data&quot;);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">54</td><td class="code"><span class="marker">+</span>      $display(&quot;------+----------+----------+-------------+-------------------------------------+----------------&quot;);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">55</td><td class="code"><span class="marker">+</span>    end
+</td></tr>
+<tr class="context"><td class="ln">12</td><td class="ln">56</td><td class="code"><span class="marker"> </span>    clk = 0;
+</td></tr>
+<tr class="context"><td class="ln">13</td><td class="ln">57</td><td class="code"><span class="marker"> </span>    rstn = 1;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">58</td><td class="code"><span class="marker">+</span>    cycle = 0;
+</td></tr>
+<tr class="context"><td class="ln">14</td><td class="ln">59</td><td class="code"><span class="marker"> </span>    #50 ;
+</td></tr>
+<tr class="context"><td class="ln">15</td><td class="ln">60</td><td class="code"><span class="marker"> </span>    rstn = 0;
+</td></tr>
+<tr class="context"><td class="ln">16</td><td class="ln">61</td><td class="code"><span class="marker"> </span>  end
+</td></tr>
+<tr class="hunk"><td></td><td></td><td class="code">@@ -19,10 +64,40 @@</td></tr>
+<tr class="context"><td class="ln">19</td><td class="ln">64</td><td class="code"><span class="marker"> </span>    #(5) clk = ~clk;
+</td></tr>
+<tr class="context"><td class="ln">20</td><td class="ln">65</td><td class="code"><span class="marker"> </span>  end
+</td></tr>
+<tr class="context"><td class="ln">21</td><td class="ln">66</td><td class="code"><span class="marker"> </span>
+</td></tr>
+<tr class="delete"><td class="ln">22</td><td class="ln"></td><td class="code"><span class="marker">-</span>  always @(posedge clk) begin   //for debug
+</td></tr>
+<tr class="delete"><td class="ln">23</td><td class="ln"></td><td class="code"><span class="marker">-</span>       i=i+1;
+</td></tr>
+<tr class="delete"><td class="ln">24</td><td class="ln"></td><td class="code"><span class="marker">-</span>       if (clk) $write(&quot;\n cycle=%d, IF_PC=%h, IF_ins=%h, &quot;, i, plcomp.PC, plcomp.instr );
+</td></tr>
+<tr class="delete"><td class="ln">25</td><td class="ln"></td><td class="code"><span class="marker">-</span>       if (plcomp.U_PLCPU.U_RF.RFWr &amp;&amp; plcomp.U_PLCPU.U_RF.A3) $write(&quot;x%d = %h  &quot;, plcomp.U_PLCPU.U_RF.A3, plcomp.U_PLCPU.U_RF.WD) ;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">67</td><td class="code"><span class="marker">+</span>  always @(posedge clk) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">68</td><td class="code"><span class="marker">+</span>    if (!rstn) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">69</td><td class="code"><span class="marker">+</span>      cycle = cycle + 1;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">70</td><td class="code"><span class="marker">+</span>      if ($test$plusargs(&quot;DETAIL&quot;)) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">71</td><td class="code"><span class="marker">+</span>        $display(&quot;%5d | %h | %h | %b  %b  %b %b |  %b/%b  %h %h %h |  %b  x%02d %h&quot;,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">72</td><td class="code"><span class="marker">+</span>                 cycle,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">73</td><td class="code"><span class="marker">+</span>                 plcomp.PC,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">74</td><td class="code"><span class="marker">+</span>                 plcomp.instr,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">75</td><td class="code"><span class="marker">+</span>                 plcomp.U_PLCPU.stall,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">76</td><td class="code"><span class="marker">+</span>                 plcomp.U_PLCPU.flush,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">77</td><td class="code"><span class="marker">+</span>                 plcomp.U_PLCPU.ForwardA,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">78</td><td class="code"><span class="marker">+</span>                 plcomp.U_PLCPU.ForwardB,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">79</td><td class="code"><span class="marker">+</span>                 plcomp.MemWrite,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">80</td><td class="code"><span class="marker">+</span>                 plcomp.MemRead,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">81</td><td class="code"><span class="marker">+</span>                 plcomp.dm_addr,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">82</td><td class="code"><span class="marker">+</span>                 plcomp.dm_din,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">83</td><td class="code"><span class="marker">+</span>                 plcomp.dm_dout,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">84</td><td class="code"><span class="marker">+</span>                 plcomp.U_PLCPU.WB_RegWrite,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">85</td><td class="code"><span class="marker">+</span>                 plcomp.U_PLCPU.WB_rd,
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">86</td><td class="code"><span class="marker">+</span>                 plcomp.U_PLCPU.WD);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">87</td><td class="code"><span class="marker">+</span>      end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">88</td><td class="code"><span class="marker">+</span>      if ($test$plusargs(&quot;TRACE&quot;)) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">89</td><td class="code"><span class="marker">+</span>        $write(&quot;\n cycle=%d, IF_PC=%h, IF_ins=%h, &quot;, cycle, plcomp.PC, plcomp.instr);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">90</td><td class="code"><span class="marker">+</span>        if (plcomp.U_PLCPU.U_RF.RFWr &amp;&amp; plcomp.U_PLCPU.U_RF.A3)
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">91</td><td class="code"><span class="marker">+</span>          $write(&quot;x%d = %h  &quot;, plcomp.U_PLCPU.U_RF.A3, plcomp.U_PLCPU.U_RF.WD);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">92</td><td class="code"><span class="marker">+</span>      end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">93</td><td class="code"><span class="marker">+</span>      if (cycle &gt;= max_cycles) begin
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">94</td><td class="code"><span class="marker">+</span>        if ($test$plusargs(&quot;DETAIL&quot;))
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">95</td><td class="code"><span class="marker">+</span>          $display(&quot;[PL] finish after %0d cycles&quot;, cycle);
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">96</td><td class="code"><span class="marker">+</span>        else
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">97</td><td class="code"><span class="marker">+</span>          print_summary();
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">98</td><td class="code"><span class="marker">+</span>        $finish;
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">99</td><td class="code"><span class="marker">+</span>      end
+</td></tr>
+<tr class="insert"><td class="ln"></td><td class="ln">100</td><td class="code"><span class="marker">+</span>    end
+</td></tr>
+<tr class="context"><td class="ln">26</td><td class="ln">101</td><td class="code"><span class="marker"> </span>  end
+</td></tr>
+<tr class="context"><td class="ln">27</td><td class="ln">102</td><td class="code"><span class="marker"> </span>      
+</td></tr>
+<tr class="context"><td class="ln">28</td><td class="ln">103</td><td class="code"><span class="marker"> </span>endmodule
+</td></tr>
+</tbody></table></section>
+</main></body></html>

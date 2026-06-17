@@ -1,0 +1,17 @@
+# Simulation outputs
+*.out
+*.vcd
+*.wlf
+transcript
+work/
+
+# ModelSim / Quartus temporary files
+*.mti
+*.mpf
+*.cr.mti
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+

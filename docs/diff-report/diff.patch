@@ -1,0 +1,2098 @@
+--- a/single-cycle/EXT.v
++++ b/single-cycle/EXT.v
+@@ -12,6 +12,7 @@
+ 
+
+ always  @(*)
+
+ 	 case (EXTOp)
+
++	 	`EXT_CTRL_ITYPE_SHAMT: immout <= {7'b0, iimm[4:0]}; // 2^5 = 32
+
+ 		`EXT_CTRL_ITYPE:	immout <= {{20{iimm[11]}}, iimm[11:0]};
+
+ 		`EXT_CTRL_STYPE:	immout <= {{20{simm[11]}}, simm[11:0]};
+
+ 		`EXT_CTRL_BTYPE:    immout <= {{19{bimm[11]}}, bimm[11:0], 1'b0};
+
+
+--- a/single-cycle/NPC.v
++++ b/single-cycle/NPC.v
+@@ -1,19 +1,27 @@
+ `include "ctrl_encode_def.v"
+
+ 
+
+-module NPC( PC, NPCOp, IMM, NPC );  // next pc module
+
++module NPC( PC, NPCOp, IMM, ALUout ,NPC );  // next pc module
+
+    input  [31:0] PC;        // pc
+
+    input  [2:0]  NPCOp;     // next pc operation
+
+    input  [31:0] IMM;       // immediate
+
++   input  [31:0] ALUout;    // jalr 使用
+
+    output reg [31:0] NPC;   // next pc
+
+    
+
+    wire [31:0] PCPLUS4;
+
+    assign PCPLUS4 = PC + 4; // pc + 4
+
+    
+
++   // NPC control signal
+
++// `define NPC_PLUS4   3'b000
+
++// `define NPC_BRANCH  3'b001
+
++// `define NPC_JUMP    3'b010
+
++// `define NPC_JALR    3'b100
+
++
+
+    always @(*) begin
+
+       case (NPCOp)
+
+           `NPC_PLUS4:  NPC = PCPLUS4;   // NPC computes addr
+
+           `NPC_BRANCH: NPC = PC+IMM;    //B type, NPC computes addr
+
+           `NPC_JUMP:   NPC = PC+IMM;    //J type, NPC computes addr
+
++          `NPC_JALR:   NPC = ALUout;
+
+           default:     NPC = PCPLUS4;
+
+       endcase
+
+    end 
+
+
+--- a/single-cycle/PC.v
++++ b/single-cycle/PC.v
+@@ -9,7 +9,6 @@
+         PC <= 32'h0000_0000;
+
+      else 
+
+         PC <= NPC;
+
+-        $write("\n pc = %h: ", PC);
+
++        if ($test$plusargs("TRACE")) $write("\n pc = %h: ", PC);
+
+    end 
+
+  endmodule
+
+-
+
+
+--- a/single-cycle/RF.v
++++ b/single-cycle/RF.v
+@@ -21,7 +21,7 @@
+         if (RFWr) begin
+
+           if(A3 != 5'b0) begin
+
+               rf[A3] <= WD;
+
+-              $write("x%d = %h  ", A3, WD);
+
++              if ($test$plusargs("TRACE")) $write("x%d = %h  ", A3, WD);
+
+           end
+
+         end
+
+       end
+
+
+--- a/single-cycle/SCCPU.v
++++ b/single-cycle/SCCPU.v
+@@ -71,7 +71,7 @@
+ 	);
+
+  // instantiation of pc unit
+
+ 	PC  U_PC(.clk(clk), .rst(reset), .NPC(NPC), .PC(PC_out) );
+
+-	NPC U_NPC(.PC(PC_out), .NPCOp(NPCOp), .IMM(immout), .NPC(NPC));
+
++	NPC U_NPC(.PC(PC_out), .NPCOp(NPCOp), .IMM(immout), .ALUout(aluout), .NPC(NPC));
+
+ 	EXT U_EXT(
+
+ 		.iimm(iimm), .simm(simm), .bimm(bimm), .uimm(uimm), .jimm(jimm),
+
+ 		.EXTOp(EXTOp), .immout(immout)
+
+
+--- a/single-cycle/alu.v
++++ b/single-cycle/alu.v
+@@ -12,7 +12,7 @@
+    always @( * ) begin
+
+       case ( ALUOp )
+
+       `ALUOp_lui:C=B;
+
+-      `ALUOp_add:C=A+B;
+
++      `ALUOp_add:C=A+B; 
+
+       `ALUOp_sub:C=A-B;  //and beq
+
+       `ALUOp_xor:C=A^B;
+
+       `ALUOp_or:C=A|B;
+
+@@ -20,11 +20,18 @@
+       `ALUOp_sll:C=A<<B;
+
+       `ALUOp_srl:C=A>>B;
+
+       `ALUOp_sra:C=A>>>B;
+
++      //`ALUOp_beq: C = A - B; // Zero = 1 作为 branch flag, b系列指令C的取值和条件真值相反
+
++      `ALUOp_bne: C = (A == B) ? 32'b1 : 32'b0; // 明确一点写明 32 位
+
++      `ALUOp_blt: C = (A >= B) ? 32'b1 : 32'b0;
+
++      `ALUOp_bge: C = (A < B) ? 32'b1 : 32'b0;
+
++      `ALUOp_bltu: C = ($unsigned(A) >= $unsigned(B)) ? 32'b1 : 32'b0;
+
++      `ALUOp_bgeu: C = ($unsigned(A) < $unsigned(B)) ? 32'b1 : 32'b0;
+
++      `ALUOp_slt: C = ($signed(A) < $signed(B)) ? 32'b1 : 32'b0;
+
++      `ALUOp_sltu: C = ($unsigned(A) < $unsigned(B)) ? 32'b1 : 32'b0;
+
+       default: C=A;
+
+       endcase
+
+    end // end always
+
+    
+
+    assign Zero = (C == 32'b0);  
+
+ 
+
+-endmodule
+
+-    
+
++endmodule
+
+--- a/single-cycle/ctrl.v
++++ b/single-cycle/ctrl.v
+@@ -34,6 +34,8 @@
+     wire i_sll  = rtype& ~Funct7[6]&~Funct7[5]&~Funct7[4]&~Funct7[3]&~Funct7[2]&~Funct7[1]&~Funct7[0]&~Funct3[2]&~Funct3[1]& Funct3[0]; // sll 0000000 001
+
+     wire i_srl  = rtype& ~Funct7[6]&~Funct7[5]&~Funct7[4]&~Funct7[3]&~Funct7[2]&~Funct7[1]&~Funct7[0]& Funct3[2]&~Funct3[1]& Funct3[0]; // srl 0000000 101
+
+     wire i_sra  = rtype& ~Funct7[6]& Funct7[5]&~Funct7[4]&~Funct7[3]&~Funct7[2]&~Funct7[1]&~Funct7[0]& Funct3[2]&~Funct3[1]& Funct3[0]; // sra 0100000 101
+
++    wire i_slt = rtype& ~Funct7[6] & ~Funct7[5] & ~Funct7[4] & ~Funct7[3] & ~Funct7[2] & ~Funct7[1] & ~Funct7[0] & ~Funct3[2] & Funct3[1] & ~Funct3[0]; // slt 0000000 010
+
++    wire i_sltu = rtype& ~Funct7[6] & ~Funct7[5] & ~Funct7[4] & ~Funct7[3] & ~Funct7[2] & ~Funct7[1] & ~Funct7[0] & ~Funct3[2] & Funct3[1] & Funct3[0]; // sltu 0000000 011
+
+ 
+
+  // i format load 0000011
+
+     wire itype_l  = ~Op[6]&~Op[5]&~Op[4]&~Op[3]&~Op[2]&Op[1]&Op[0]; //0000011
+
+@@ -42,6 +44,14 @@
+   // i format 0010011
+
+     wire itype_r  = ~Op[6]&~Op[5]&Op[4]&~Op[3]&~Op[2]&Op[1]&Op[0]; //0010011
+
+     wire i_addi  =  itype_r& ~Funct3[2]& ~Funct3[1]& ~Funct3[0]; // addi 000
+
++    wire i_andi = itype_r& Funct3[2] & Funct3[1] & Funct3[0]; // andi 111
+
++    wire i_ori = itype_r& Funct3[2] & Funct3[1] & ~Funct3[0]; // ori 110
+
++    wire i_xori = itype_r& Funct3[2] & ~Funct3[1] & ~Funct3[0];// xori 100
+
++    wire i_srli = itype_r& ~Funct7[6] & ~Funct7[5] & ~Funct7[4] & ~Funct7[3] & ~Funct7[2] & ~Funct7[1] & ~Funct7[0] & Funct3[2] & ~Funct3[1] & Funct3[0];// srli 0000000 101
+
++    wire i_srai = itype_r& ~Funct7[6] & Funct7[5] & ~Funct7[4] & ~Funct7[3] & ~Funct7[2] & ~Funct7[1] & ~Funct7[0] & Funct3[2] & ~Funct3[1] & Funct3[0];// srai 0100000 101
+
++    wire i_slli = itype_r& ~Funct7[6] & ~Funct7[5] & ~Funct7[4] & ~Funct7[3] & ~Funct7[2] & ~Funct7[1] & ~Funct7[0] & ~Funct3[2] & ~Funct3[1] & Funct3[0];// slli 0000000 001
+
++    wire i_slti = itype_r& ~Funct3[2] & Funct3[1] & ~Funct3[0];// slti 010
+
++    wire i_sltui = itype_r& ~Funct3[2] & Funct3[1] & Funct3[0];// sltui 011
+
+     	
+
+   // s format 0100011
+
+     wire stype  = ~Op[6]&Op[5]&~Op[4]&~Op[3]&~Op[2]&Op[1]&Op[0]; //0100011
+
+@@ -50,14 +60,21 @@
+   // sb format 1100011
+
+     wire sbtype  = Op[6]&Op[5]&~Op[4]&~Op[3]&~Op[2]&Op[1]&Op[0];//1100011
+
+     wire i_beq  = sbtype& ~Funct3[2]& ~Funct3[1]&~Funct3[0]; // beq 000
+
++    wire i_bne = sbtype& ~Funct3[2] & ~Funct3[1] & Funct3[0];// bne 001
+
++    wire i_blt = sbtype& Funct3[2] & ~Funct3[1] & ~Funct3[0];// blt 100
+
++    wire i_bge = sbtype& Funct3[2] & ~Funct3[1] & Funct3[0];// bge 101
+
++    wire i_bltu = sbtype& Funct3[2] & Funct3[1] & ~Funct3[0];// bltu 110
+
++    wire i_bgeu = sbtype& Funct3[2] & Funct3[1] & Funct3[0];// bgeu 111
+
+ 
+
+-  // j format
+
++  // j format 1101111
+
+     wire i_jal  = Op[6]& Op[5]&~Op[4]& Op[3]& Op[2]& Op[1]& Op[0];  // jal 1101111
+
++    // jalr 1100111 000
+
++    wire i_jalr = Op[6] & Op[5] & ~Op[4] & ~Op[3] & Op[2] & Op[1] & Op[0] & ~Funct3[2] & ~Funct3[1] & ~Funct3[0];
+
+ 
+
+   // generate control signals
+
+-  assign RegWrite   = rtype | itype_r | LUI | itype_l; // register write
+
++  assign RegWrite   = rtype | itype_r | LUI | itype_l | i_jal | i_jalr; // register write
+
+   assign MemWrite   = stype;                           // memory write
+
+-  assign ALUSrc     = itype_r | LUI | itype_l | stype;   // ALU B is from instruction immediate
+
++  assign ALUSrc     = itype_r | LUI | itype_l | stype | i_jalr; // jal 走NPC自带的加法运算   // ALU B is from instruction immediate
+
+ 
+
+   // signed extension
+
+   // EXT_CTRL_ITYPE_SHAMT 6'b100000
+
+@@ -66,30 +83,30 @@
+   // EXT_CTRL_BTYPE	      6'b000100
+
+   // EXT_CTRL_UTYPE	      6'b000010
+
+   // EXT_CTRL_JTYPE	      6'b000001
+
+-  assign EXTOp[5]    = 0;
+
+-  assign EXTOp[4]    = i_addi | itype_l;
+
++  assign EXTOp[5]    = i_slli | i_srai | i_srli;
+
++  assign EXTOp[4]    = i_addi | itype_l | i_andi | i_slti | i_sltui | i_ori | i_xori | i_jalr;
+
+   assign EXTOp[3]    = stype; 
+
+   assign EXTOp[2]    = sbtype; 
+
+   assign EXTOp[1]    = LUI;
+
+-  assign EXTOp[0]    = i_jal;         
+
++  assign EXTOp[0]    = i_jal;        
+
+   
+
+   // WDSel_FromALU 2'b00
+
+   // WDSel_FromMEM 2'b01
+
+   // WDSel_FromPC  2'b10 
+
+-    assign WDSel[1] = i_jal;
+
++    assign WDSel[1] = i_jal | i_jalr;
+
+     assign WDSel[0] = itype_l;
+
+ 
+
+   // NPC_PLUS4   3'b000
+
+   // NPC_BRANCH  3'b001
+
+   // NPC_JUMP    3'b010
+
+   // NPC_JALR	   3'b100
+
+-    assign NPCOp[2] = 0;
+
++    assign NPCOp[2] = i_jalr;
+
+     assign NPCOp[1] = i_jal;
+
+     assign NPCOp[0] = sbtype & Zero;
+
+ 
+
+ // ALUOp_nop 5'b00000
+
+ // ALUOp_lui 5'b00001
+
+-// ALUOp_add 5'b00011
+
++// ALUOp_add 5'b00011 jalr会使用加法运算，所以jalr也使用这个op码
+
+ // ALUOp_sub 5'b00100
+
+ // ALUOp_xor 5'b01100
+
+ // ALUOp_or 5'b01101
+
+@@ -97,10 +114,20 @@
+ // ALUOp_sll 5'b01111
+
+ // ALUOp_srl 5'b10000
+
+ // ALUOp_sra 5'b10001
+
+-    assign ALUOp[4] = i_srl | i_sra;
+
+-    assign ALUOp[3] = i_and | i_or | i_sll | i_xor;
+
+-    assign ALUOp[2] = i_and | i_or | i_sub | i_beq | i_sll | i_xor;
+
+-    assign ALUOp[1] = i_addi | i_add | i_and | i_sll | itype_l | stype ;
+
+-	  assign ALUOp[0] = i_addi | i_add | i_or | LUI | i_sll | i_sra | itype_l | stype ;
+
++
+
++// `define ALUOp_auipc 5'b00010
+
++// `define ALUOp_bne 5'b00101
+
++// `define ALUOp_blt 5'b00110
+
++// `define ALUOp_bge 5'b00111
+
++// `define ALUOp_bltu 5'b01000
+
++// `define ALUOp_bgeu 5'b01001
+
++// `define ALUOp_slt 5'b01010
+
++// `define ALUOp_sltu 5'b01011
+
++
+
++    assign ALUOp[4] = i_srl | i_sra | i_srai | i_srli;
+
++    assign ALUOp[3] = i_and | i_or | i_sll | i_xor | i_slt | i_sltu | i_bltu | i_bgeu | i_slti | i_sltui | i_andi | i_xori | i_ori | i_slli;
+
++    assign ALUOp[2] = i_and | i_andi | i_or | i_ori | i_sub | i_beq | i_sll | i_slli | i_xor | i_xori | i_bne | i_blt | i_bge;
+
++    assign ALUOp[1] = i_addi | i_add | i_and | i_andi | i_sll | i_slli | itype_l | stype | i_blt | i_bge | i_slt | i_slti | i_sltu | i_sltui | i_jalr;
+
++	  assign ALUOp[0] = i_addi | i_add | i_or | i_ori | LUI | i_sll | i_slli | i_sra | i_srai | itype_l | stype | i_bne | i_bge | i_bgeu | i_sltu | i_sltui | i_jalr;
+
+ 
+
+ endmodule
+
+
+--- a/single-cycle/dm.v
++++ b/single-cycle/dm.v
+@@ -12,7 +12,7 @@
+    always @(posedge clk)
+
+       if (DMWr) begin
+
+          dmem[addr[8:2]] <= din;
+
+-         $write(" memaddr = %h, memdata = %h", addr[31:0], din);
+
++         if ($test$plusargs("TRACE")) $write(" memaddr = %h, memdata = %h", addr[31:0], din);
+
+       end
+
+    
+
+      //load
+
+
+--- a/single-cycle/sccomp_tb.v
++++ b/single-cycle/sccomp_tb.v
+@@ -3,16 +3,62 @@
+    reg    clk, rstn;
+
+    reg  [4:0] reg_sel;
+
+    wire [31:0] reg_data;
+
++   reg [1023:0] program_file;
+
++   integer cycle;
+
++   integer max_cycles;
+
++   integer program_words;
+
+ 
+
+    // instantiation of sccomp
+
+    sccomp sccomp(.clk(clk), .rstn(rstn), .reg_sel(reg_sel), .reg_data(reg_data));
+
+ 
+
++   task print_summary;
+
++      begin
+
++         $display("");
+
++         $display("========== Single-cycle CPU summary ==========");
+
++         $display("program = %0s", program_file);
+
++         $display("cycles  = %0d", cycle);
+
++         $display("key registers:");
+
++         $display("x5  = %h   x6  = %h   x7  = %h   x8  = %h",
+
++                  sccomp.U_SCCPU.U_RF.rf[5], sccomp.U_SCCPU.U_RF.rf[6],
+
++                  sccomp.U_SCCPU.U_RF.rf[7], sccomp.U_SCCPU.U_RF.rf[8]);
+
++         $display("x9  = %h   x10 = %h   x18 = %h   x19 = %h",
+
++                  sccomp.U_SCCPU.U_RF.rf[9], sccomp.U_SCCPU.U_RF.rf[10],
+
++                  sccomp.U_SCCPU.U_RF.rf[18], sccomp.U_SCCPU.U_RF.rf[19]);
+
++         $display("x20 = %h   x21 = %h   x22 = %h   x23 = %h",
+
++                  sccomp.U_SCCPU.U_RF.rf[20], sccomp.U_SCCPU.U_RF.rf[21],
+
++                  sccomp.U_SCCPU.U_RF.rf[22], sccomp.U_SCCPU.U_RF.rf[23]);
+
++         $display("x25 = %h   x26 = %h   x27 = %h   x28 = %h   x29 = %h",
+
++                  sccomp.U_SCCPU.U_RF.rf[25], sccomp.U_SCCPU.U_RF.rf[26],
+
++                  sccomp.U_SCCPU.U_RF.rf[27], sccomp.U_SCCPU.U_RF.rf[28],
+
++                  sccomp.U_SCCPU.U_RF.rf[29]);
+
++         $display("data memory:");
+
++         $display("mem[0x000] = %h   mem[0x004] = %h   mem[0x008] = %h",
+
++                  sccomp.U_DM.dmem[0], sccomp.U_DM.dmem[1], sccomp.U_DM.dmem[2]);
+
++         $display("sort input  mem[0x180] = %h", sccomp.U_DM.dmem[96]);
+
++         $display("sort output mem[0x184] = %h", sccomp.U_DM.dmem[97]);
+
++         $display("==============================================");
+
++      end
+
++   endtask
+
++
+
+    initial begin
+
+-     // input instructions for simulation, rv32_sc_sim
+
+-      $readmemh("rv32_sc_sim.dat", sccomp.U_imem.RAM);
+
++      if (!$value$plusargs("PROGRAM=%s", program_file))
+
++         program_file = "Test_30_Instr.dat";
+
++      if (!$value$plusargs("MAX_CYCLES=%d", max_cycles))
+
++         max_cycles = 500;
+
++
+
++      $display("[SC] load program: %0s", program_file);
+
++      if ($value$plusargs("PROGRAM_WORDS=%d", program_words))
+
++         $readmemh(program_file, sccomp.U_imem.RAM, 0, program_words - 1);
+
++      else
+
++         $readmemh(program_file, sccomp.U_imem.RAM);
+
++      if ($test$plusargs("DETAIL")) begin
+
++         $display("cycle | PC       | instr    | RegWrite rd  WD       | MemWrite DM_addr  DM_wdata DM_rdata");
+
++         $display("------+----------+----------+------------------------+-----------------------------------");
+
++      end
+
+ 
+
+       clk = 1;
+
+       rstn = 1;
+
++      cycle = 0;
+
+       #10 ;
+
+       rstn = 0;
+
+       reg_sel = 7;
+
+@@ -21,5 +67,31 @@
+    always begin
+
+       #(5) clk = ~clk;
+
+    end
+
++
+
++   always @(posedge clk) begin
+
++      if (!rstn) begin
+
++         cycle = cycle + 1;
+
++         if ($test$plusargs("DETAIL")) begin
+
++            $display("%5d | %h | %h |    %b     x%02d %h |    %b     %h %h %h",
+
++                     cycle,
+
++                     sccomp.PC,
+
++                     sccomp.instr,
+
++                     sccomp.U_SCCPU.RegWrite,
+
++                     sccomp.U_SCCPU.rd,
+
++                     sccomp.U_SCCPU.WD,
+
++                     sccomp.MemWrite,
+
++                     sccomp.dm_addr,
+
++                     sccomp.dm_din,
+
++                     sccomp.dm_dout);
+
++         end
+
++         if (cycle >= max_cycles) begin
+
++            if ($test$plusargs("DETAIL"))
+
++               $display("[SC] finish after %0d cycles", cycle);
+
++            else
+
++               print_summary();
+
++            $finish;
+
++         end
+
++      end
+
++   end
+
+    
+
+ endmodule
+
+
+--- a/pipeline/EXT.v
++++ b/pipeline/EXT.v
+@@ -3,6 +3,8 @@
+     input	[11:0]			iimm, //instr[31:20], 12 bits
+
+ 	input	[11:0]			simm, //instr[31:25, 11:7], 12 bits
+
+ 	input	[19:0]			uimm, // U type
+
++	input	[11:0]			bimm, //instrD[31], instrD[7], instrD[30:25], instrD[11:8], 12 bits
+
++	input	[19:0]			jimm, //J type
+
+ 	input	[5:0]			EXTOp,
+
+ 
+
+ 	output	reg [31:0] 	    immout
+
+@@ -10,9 +12,12 @@
+ 
+
+ always  @(*)
+
+ 	 case (EXTOp)
+
++	 	`EXT_CTRL_ITYPE_SHAMT:	immout <= {7'b0, iimm[4:0]}; // 0000000SHMAT
+
+ 		`EXT_CTRL_ITYPE:	immout <= {{20{iimm[11]}}, iimm[11:0]};
+
+ 		`EXT_CTRL_STYPE:	immout <= {{20{simm[11]}}, simm[11:0]};
+
+ 		`EXT_CTRL_UTYPE:	immout <= {uimm[19:0], 12'b0};     //???????????12??0
+
++		`EXT_CTRL_BTYPE:    immout <= {{19{bimm[11]}}, bimm[11:0], 1'b0};
+
++		`EXT_CTRL_JTYPE:	immout <= {{21{jimm[19]}}, jimm[19:0], 1'b0};
+
+ 		default:	        immout <= 32'b0;
+
+ 	 endcase
+
+        
+
+
+--- a/pipeline/NPC.v
++++ b/pipeline/NPC.v
+@@ -1,20 +1,33 @@
+ `include "ctrl_encode_def.v"
+
+ 
+
+-module NPC(PC, NPCOp, IMM, NPC);  // next pc module
+
++module NPC(PC, NPCOp, IMM, aluout, stall, NPC);  // next pc module
+
+    input  [31:0] PC;        // pc
+
+    input  [4:0]  NPCOp;     // next pc operation
+
+    input  [31:0] IMM;       // immediate
+
++   input [31:0] aluout;     // alu out 给 jalr 使用
+
++   input stall;             // stall 信号
+
+    output reg [31:0] NPC;   // next pc
+
+    
+
+    wire [31:0] PCPLUS4;
+
+    assign PCPLUS4 = PC + 4; // pc + 4
+
+   
+
++// `define NPC_PLUS4   5'b00000
+
++// `define NPC_BRANCH  5'b00001
+
++// `define NPC_JUMP    5'b00010
+
++// `define NPC_JALR 5'b00100
+
++
+
+    always @(*) begin
+
++        if (stall) begin
+
++            NPC = PC;  // stall
+
++        end else begin
+
+         case (NPCOp)
+
+             `NPC_PLUS4:  NPC = PCPLUS4;
+
+-  
+
++            `NPC_BRANCH: NPC = PC + IMM - 8;
+
++            `NPC_JUMP:   NPC = PC + IMM - 8;
+
++            `NPC_JALR:   NPC = aluout;
+
+             default:     NPC = PCPLUS4;
+
+         endcase
+
++        end
+
+     end // end always
+
+    
+
+ endmodule
+
+
+--- a/pipeline/PC.v
++++ b/pipeline/PC.v
+@@ -1,6 +1,7 @@
+-module PC( clk, rst, NPC, PC );
+
++module PC( clk, rst,  stall, NPC, PC);
+
+   input              clk;
+
+   input              rst;
+
++  input              stall;  // 加入 stall 控制信号
+
+   input       [31:0] NPC;
+
+   output reg  [31:0] PC;
+
+ 
+
+@@ -8,6 +9,8 @@
+     if (rst) begin
+
+        PC <= 32'h0000_0000;
+
+        //$write("\n reset pc = %h: ", PC);
+
++       end
+
++    else if (stall) begin  
+
+        end
+
+     else 
+
+        begin 
+
+
+--- a/pipeline/PLCPU.v
++++ b/pipeline/PLCPU.v
+@@ -10,6 +10,11 @@
+     output    mem_w,          // output: memory write signal
+
+     output    mem_r           // output: memory read signal
+
+ );
+
++    wire stall;
+
++    wire flush;
+
++
+
++    wire [1:0] ForwardA, ForwardB;
+
++    wire ForwardMEM;
+
+     wire        RegWrite;    // control signal to register write
+
+     wire [5:0]  EXTOp;      // control signal to signed extension
+
+     wire [4:0]  ALUOp;       // ALU opertion
+
+@@ -42,6 +47,12 @@
+ 	wire [19:0] uimm,jimm;
+
+ 	wire [31:0] immout;
+
+ 	
+
++    wire IF_ID_Use_rs2;
+
++    // rs2 只有在EX阶段真正参与运算/比较时才置1
+
++    assign IF_ID_Use_rs2 =
+
++        (Op == 7'b0110011) ||   // R-type
+
++        (Op == 7'b1100011);     // branch
+
++
+
+ 	//EX wires
+
+ 	wire [4:0] EX_rd;
+
+     wire [4:0] EX_rs1;
+
+@@ -55,6 +66,7 @@
+     wire [4:0] EX_ALUOp;
+
+     wire [4:0] EX_NPCOp;
+
+     wire       EX_ALUSrc;
+
++    wire [2:0] EX_DMType;
+
+     wire [1:0] EX_WDSel;
+
+     wire [31:0] EX_pc;
+
+ 	
+
+@@ -66,8 +78,8 @@
+ 	wire        MEM_RegWrite;
+
+ 	wire        MEM_MemWrite;
+
+ 	wire        MEM_MemRead;
+
++    wire [2:0] MEM_DMType;
+
+ 	wire [1:0] MEM_WDSel;
+
+-
+
+     assign mem_w = MEM_MemWrite;
+
+     assign mem_r = MEM_MemRead;
+
+     
+
+@@ -113,12 +125,12 @@
+ 		.ALUSrc(ALUSrc), .WDSel(WDSel)
+
+ 	);
+
+  // instantiation of pc unit
+
+-	PC U_PC(.clk(~clk), .rst(reset), .NPC(NPC), .PC(PC_out) );
+
++	PC U_PC(.clk(~clk), .rst(reset), .stall(stall), .NPC(NPC), .PC(PC_out) );
+
+ 	NPC U_NPC(.PC(PC_out), .NPCOp(EX_NPCOp),
+
+-	          .IMM(EX_immout), .NPC(NPC));
+
++	          .IMM(EX_immout), .aluout(aluout), .stall(stall), .NPC(NPC));
+
+ 	EXT U_EXT(
+
+-		.iimm(iimm), .simm(simm), 
+
+-		.uimm(uimm), .EXTOp(EXTOp), .immout(immout)
+
++		.iimm(iimm), .simm(simm), .bimm(bimm), .uimm(uimm), .jimm(jimm),
+
++		.EXTOp(EXTOp), .immout(immout)
+
+ 	);
+
+ 	RF U_RF(
+
+ 		.clk(clk), .rst(reset),
+
+@@ -128,17 +140,17 @@
+ 		.RD1(RD1), .RD2(RD2)
+
+ 	);
+
+ // instantiation of alu unit
+
+-	alu U_alu(.A(A), .B(B), .ALUOp(EX_ALUOp), .C(aluout), .Zero(Zero));
+
+-	
+
++	alu U_alu(.A(A), .B(B), .ALUOp(EX_ALUOp), .C(aluout), .Zero(Zero), .flush(flush));
+
+ //please connnect the CPU by yourself
+
++
+
+ 
+
+ //WD MUX
+
+ always @(*)
+
+ begin
+
+ 	case(WB_WDSel)
+
+-		`WDSel_FromALU: WD<=WB_aluout;
+
+-		`WDSel_FromMEM: WD<=WB_MemData;
+
+-		`WDSel_FromPC:  WD<=WB_pc+4;  //WB_pc��ǰ�漸����δ��4����Jָ��ԭʼ��ַ
+
++		`WDSel_FromALU: WD = WB_aluout;
+
++		`WDSel_FromMEM: WD = WB_MemData;
+
++		`WDSel_FromPC:  WD = WB_pc+4;  
+
+ 	endcase
+
+ end
+
+ 
+
+@@ -147,13 +159,29 @@
+     reg [31:0] alu_in2;  
+
+ 
+
+     always @(*) 
+
+-    begin
+
+-        alu_in1 <= EX_RD1; //from regfile
+
+-        alu_in2 <= EX_RD2; //from regfile
+
++begin
+
++    case(ForwardA)
+
++        2'b00: alu_in1 = EX_RD1; // 正常情况，无需前递
+
++        2'b01: alu_in1 = WD;     // MEM/WB -> EX
+
++        2'b10: alu_in1 = MEM_aluout; // EX/MEM -> EX 通常为ALU结果
+
++        default: alu_in1 = 32'b0;    // 默认值（可选）
+
++    endcase
+
++
+
++    case(ForwardB)
+
++        2'b00: alu_in2 = EX_RD2; // 正常情况，无需前递
+
++        2'b01: alu_in2 = WD;      // MEM/WB -> EX
+
++        2'b10: alu_in2 = MEM_aluout; // EX/MEM -> EX 通常为ALU结果
+
++        default: alu_in2 = 32'b0;    // 默认值（可选）
+
++    endcase
+
++    // $write("alu_in1:%h, alu_in2:%h; ForwardAB=%b %b ", alu_in1, alu_in2, ForwardA, ForwardB);
+
++end
+
++    
+
++    always @(*) begin
+
++        if (ForwardMEM)
+
++            memdata_wr = WD;       // MEM/WB -> MEM
+
++        else
+
++            memdata_wr = MEM_RD2;  // 正常来自EX/MEM中的store data
+
+     end
+
+-    
+
+-    always @(*) 
+
+-        memdata_wr <= MEM_RD2;//from MEM
+
+         
+
+     assign A = alu_in1;
+
+     assign B = (EX_ALUSrc) ? EX_immout : alu_in2;//whether from EXT
+
+@@ -167,11 +195,16 @@
+ 
+
+     wire [63:0] IF_ID_out;
+
+     assign instr = IF_ID_out[63:32];
+
++    // always @(*) begin
+
++    //   $write("IF_ID_in:%h ", IF_ID_in);
+
++    //   $write("flush:%b ", flush);
+
++    // end
+
+     pl_reg #(.WIDTH(64))
+
+     IF_ID
+
+-    (.clk(~clk), .rst(reset), 
+
++    (.clk(~clk), .rst(reset), .flush(flush), .stall(stall),
+
+     .in(IF_ID_in), .out(IF_ID_out));
+
+ 
+
++    
+
+ 
+
+     //ID_EX
+
+     wire [193:0] ID_EX_in;
+
+@@ -203,19 +236,20 @@
+     assign EX_RegWrite = ID_EX_out[143];//RFWr
+
+     assign EX_MemWrite = ID_EX_out[144];//DMWr
+
+     assign EX_ALUOp = ID_EX_out[149:145];
+
+-    assign EX_NPCOp = {ID_EX_out[154:151], ID_EX_out[150] & Zero};
+
++    assign EX_NPCOp = {ID_EX_out[154:151], ID_EX_out[150] & flush}; // flush而非Zero
+
+     assign EX_ALUSrc = ID_EX_out[155];
+
+     assign EX_DMType = ID_EX_out[158:156];
+
+     assign EX_WDSel = ID_EX_out[160:159];
+
+     assign EX_MemRead = ID_EX_out[161];
+
+     assign EX_pc = ID_EX_out[31:0];
+
+     //assign EX_inst = ID_EX_out[193:162];
+
+-    
+
+     pl_reg #(.WIDTH(194))
+
+     ID_EX
+
+-    (.clk(~clk), .rst(reset), 
+
++    (.clk(~clk), .rst(reset), .flush(flush | stall),  .stall(stall),
+
+     .in(ID_EX_in), .out(ID_EX_out));
+
+-
+
++    // always @(*) begin
+
++    //   $write("ID_EX_out:%h", ID_EX_out);
+
++    // end
+
+     
+
+     //EX_MEM
+
+     wire [145:0] EX_MEM_in;
+
+@@ -245,7 +279,7 @@
+  
+
+     pl_reg #(.WIDTH(146))
+
+     EX_MEM
+
+-    (.clk(~clk), .rst(reset), 
+
++    (.clk(~clk), .rst(reset), .flush(1'b0), .stall(1'b0),
+
+     .in(EX_MEM_in), .out(EX_MEM_out));
+
+     
+
+ 
+
+@@ -271,7 +305,31 @@
+ 
+
+     pl_reg #(.WIDTH(136))
+
+     MEM_WB
+
+-    (.clk(~clk), .rst(reset), 
+
++    (.clk(~clk), .rst(reset), .flush(1'b0), .stall(1'b0),
+
+     .in(MEM_WB_in), .out(MEM_WB_out));
+
+ 
+
+-endmodule
++
+
++Hazard_Detect U_Hazard_Detect(
+
++    .IF_ID_rs1(rs1),
+
++    .IF_ID_rs2(rs2),
+
++    .ID_EX_rd(EX_rd),
+
++    .ID_EX_RegWrite(EX_RegWrite),
+
++    .ID_EX_MemRead(EX_MemRead),
+
++    .IF_ID_Use_rs2(IF_ID_Use_rs2),
+
++    .stall(stall)
+
++);
+
++
+
++Forwarding U_Forwarding(
+
++    .ID_EX_rs1(EX_rs1),
+
++    .ID_EX_rs2(EX_rs2),
+
++    .EX_MEM_rs2(MEM_rs2), 
+
++    .EX_MEM_rd(MEM_rd),
+
++    .MEM_WB_rd(WB_rd),
+
++    .EX_MEM_RegWrite(MEM_RegWrite),
+
++    .MEM_WB_RegWrite(WB_RegWrite),
+
++    .ForwardA(ForwardA),
+
++    .ForwardB(ForwardB),
+
++    .ForwardMEM(ForwardMEM)
+
++);
+
++
+
++endmodule
+
+
+--- a/pipeline/RF.v
++++ b/pipeline/RF.v
+@@ -22,7 +22,7 @@
+       if (RFWr) begin
+
+         if(A3 != 5'b0)begin
+
+             rf[A3] <= WD;
+
+-            //$write("x%d = %h  ", A3, WD);
+
++            if ($test$plusargs("TRACE")) $write("x%d = %h  ", A3, WD);
+
+ 	      end
+
+       end
+
+   end
+
+
+--- a/pipeline/alu.v
++++ b/pipeline/alu.v
+@@ -1,26 +1,39 @@
+ `include "ctrl_encode_def.v"
+
+ 
+
+-module alu(A, B, ALUOp, C, Zero);
+
++module alu(A, B, ALUOp, C, Zero, flush);
+
+    input  signed [31:0] A, B;
+
+    input         [4:0]  ALUOp;
+
+    output signed [31:0] C;
+
+    output Zero;  //condition flag: set if condition is true for B-type instruction
+
+-   
+
++   output reg flush; //branch flag: set if branch is taken
+
++
+
+    reg [31:0] C;
+
+    integer    i;
+
+-       
+
++   
+
++   initial flush = 1'b0;
+
++
+
+    always @( * ) begin
+
+       case ( ALUOp )
+
+-        `ALUOp_lui:C=B;
+
+-        `ALUOp_add:C=A+B;
+
+-        `ALUOp_sub:C=A-B;  //and beq
+
+-        `ALUOp_xor:C=A^B;
+
+-        `ALUOp_or:C=A|B;
+
+-        `ALUOp_and:C=A&B;
+
+-        `ALUOp_sll:C=A<<B;
+
+-        `ALUOp_srl:C=A>>B;
+
+-        `ALUOp_sra:C=A>>>B;
+
+-        default: C=A;
+
++         `ALUOp_lui: begin C = B; flush = 1'b0; end
+
++         `ALUOp_add: begin C = A + B; flush = 1'b0; end
+
++         `ALUOp_sub: begin C = A - B; flush = 1'b0; end  //and beq
+
++         `ALUOp_xor: begin C = A ^ B; flush = 1'b0; end
+
++         `ALUOp_or: begin C = A | B; flush = 1'b0; end
+
++         `ALUOp_and: begin C = A & B; flush = 1'b0; end
+
++         `ALUOp_sll: begin C = A << B; flush = 1'b0; end
+
++         `ALUOp_srl: begin C = A >> B; flush = 1'b0; end
+
++         `ALUOp_sra: begin C = A >>> B; flush = 1'b0; end
+
++         `ALUOp_slt: begin C = ($signed(A) < $signed(B)) ? 32'b1 : 32'b0; flush = 1'b0; end
+
++         `ALUOp_sltu: begin C = ($unsigned(A) < $unsigned(B)) ? 32'b1 : 32'b0; flush = 1'b0; end
+
++         `ALUOp_beq: begin C = (A == B) ? 32'b1 : 32'b0; flush = (A == B); end
+
++         `ALUOp_bne: begin C = (A != B) ? 32'b1 : 32'b0; flush = (A != B); end
+
++         `ALUOp_blt: begin C = (A < B) ? 32'b1 : 32'b0; flush = (A < B); end
+
++         `ALUOp_bge: begin C = (A >= B) ? 32'b1 : 32'b0; flush = (A >= B); end
+
++         `ALUOp_bltu: begin C = ($unsigned(A) < $unsigned(B)) ? 32'b1 : 32'b0; flush = ($unsigned(A) < $unsigned(B)); end
+
++         `ALUOp_bgeu: begin C = ($unsigned(A) >= $unsigned(B)) ? 32'b1 : 32'b0; flush = ($unsigned(A) >= $unsigned(B)); end
+
++         `ALUOp_jal: begin C = A; flush = 1'b1; end
+
++         `ALUOp_jalr: begin C = A + B; flush = 1'b1; end
+
++         default: begin C = A; flush = 1'b0; end
+
+       endcase
+
+    end 
+
+    
+
+
+--- a/pipeline/ctrl.v
++++ b/pipeline/ctrl.v
+@@ -17,12 +17,14 @@
+    output [5:0] EXTOp;    // control signal to signed extension
+
+    output [4:0] ALUOp;    // ALU opertion
+
+    output [4:0] NPCOp;    // next pc operation
+
+-   output       ALUSrc;   // ALU source for B
+
++   output       ALUSrc;   // ALU source for B 
+
+    output [1:0] WDSel;    // (register) write data selection
+
++   
+
++   //Op[6]&Op[5]&Op[4]&Op[3]&Op[2]&Op[1]&Op[0];
+
+    
+
+    //LUI
+
+    wire LUI = ~Op[6]&Op[5]&Op[4]&~Op[3]&Op[2]&Op[1]&Op[0];
+
+-
+
++      
+
+   // r format 0110011
+
+     wire rtype  = ~Op[6]&Op[5]&Op[4]&~Op[3]&~Op[2]&Op[1]&Op[0]; //0110011
+
+     wire i_add  = rtype& ~Funct7[6]&~Funct7[5]&~Funct7[4]&~Funct7[3]&~Funct7[2]&~Funct7[1]&~Funct7[0]&~Funct3[2]&~Funct3[1]&~Funct3[0]; // add 0000000 000
+
+@@ -33,24 +35,48 @@
+     wire i_sll  = rtype& ~Funct7[6]&~Funct7[5]&~Funct7[4]&~Funct7[3]&~Funct7[2]&~Funct7[1]&~Funct7[0]&~Funct3[2]&~Funct3[1]& Funct3[0]; // sll 0000000 001
+
+     wire i_srl  = rtype& ~Funct7[6]&~Funct7[5]&~Funct7[4]&~Funct7[3]&~Funct7[2]&~Funct7[1]&~Funct7[0]& Funct3[2]&~Funct3[1]& Funct3[0]; // srl 0000000 101
+
+     wire i_sra  = rtype& ~Funct7[6]& Funct7[5]&~Funct7[4]&~Funct7[3]&~Funct7[2]&~Funct7[1]&~Funct7[0]& Funct3[2]&~Funct3[1]& Funct3[0]; // sra 0100000 101
+
++    wire i_slt = rtype& ~Funct7[6] & ~Funct7[5] & ~Funct7[4] & ~Funct7[3] & ~Funct7[2] & ~Funct7[1] & ~Funct7[0] & ~Funct3[2] & Funct3[1] & ~Funct3[0]; // slt 0000000 010
+
++    wire i_sltu = rtype& ~Funct7[6] & ~Funct7[5] & ~Funct7[4] & ~Funct7[3] & ~Funct7[2] & ~Funct7[1] & ~Funct7[0] & ~Funct3[2] & Funct3[1] & Funct3[0]; // sltu 0000000 011
+
+ 
+
+-  // i format load 0000011
+
++ // i format load 0000011
+
+     wire itype_l  = ~Op[6]&~Op[5]&~Op[4]&~Op[3]&~Op[2]&Op[1]&Op[0]; //0000011
+
+-    wire i_lw = itype_l&~Funct3[2]& Funct3[1]&~Funct3[0];//lw 010   
+
+-    
+
++    wire i_lw = itype_l&~Funct3[2]& Funct3[1]&~Funct3[0];//lw 010
+
++
+
+   // i format 0010011
+
+     wire itype_r  = ~Op[6]&~Op[5]&Op[4]&~Op[3]&~Op[2]&Op[1]&Op[0]; //0010011
+
+     wire i_addi  =  itype_r& ~Funct3[2]& ~Funct3[1]& ~Funct3[0]; // addi 000
+
++    wire i_andi = itype_r& Funct3[2] & Funct3[1] & Funct3[0]; // andi 111
+
++    wire i_ori = itype_r& Funct3[2] & Funct3[1] & ~Funct3[0]; // ori 110
+
++    wire i_xori = itype_r& Funct3[2] & ~Funct3[1] & ~Funct3[0];// xori 100
+
++    wire i_srli = itype_r& ~Funct7[6] & ~Funct7[5] & ~Funct7[4] & ~Funct7[3] & ~Funct7[2] & ~Funct7[1] & ~Funct7[0] & Funct3[2] & ~Funct3[1] & Funct3[0];// srli 0000000 101
+
++    wire i_srai = itype_r& ~Funct7[6] & Funct7[5] & ~Funct7[4] & ~Funct7[3] & ~Funct7[2] & ~Funct7[1] & ~Funct7[0] & Funct3[2] & ~Funct3[1] & Funct3[0];// srai 0100000 101
+
++    wire i_slli = itype_r& ~Funct7[6] & ~Funct7[5] & ~Funct7[4] & ~Funct7[3] & ~Funct7[2] & ~Funct7[1] & ~Funct7[0] & ~Funct3[2] & ~Funct3[1] & Funct3[0];// slli 0000000 001
+
++    wire i_slti = itype_r& ~Funct3[2] & Funct3[1] & ~Funct3[0];// slti 010
+
++    wire i_sltui = itype_r& ~Funct3[2] & Funct3[1] & Funct3[0];// sltui 011
+
++    	
+
++  // s format 0100011
+
++    wire stype  = ~Op[6]&Op[5]&~Op[4]&~Op[3]&~Op[2]&Op[1]&Op[0]; //0100011
+
++    wire i_sw   =  stype& ~Funct3[2]& Funct3[1]&~Funct3[0]; // sw 010
+
+ 
+
+-  // s format 0100011
+
+-    wire stype  = ~Op[6]&Op[5]&~Op[4]&~Op[3]&~Op[2]&Op[1]&Op[0];//0100011
+
+-    wire i_sw   =  stype& ~Funct3[2]& Funct3[1]&~Funct3[0]; // sw 010
+
+-    
+
++  // sb format 1100011
+
++    wire sbtype  = Op[6]&Op[5]&~Op[4]&~Op[3]&~Op[2]&Op[1]&Op[0];//1100011
+
++    wire i_beq  = sbtype& ~Funct3[2]& ~Funct3[1]&~Funct3[0]; // beq 000
+
++    wire i_bne = sbtype& ~Funct3[2] & ~Funct3[1] & Funct3[0];// bne 001
+
++    wire i_blt = sbtype& Funct3[2] & ~Funct3[1] & ~Funct3[0];// blt 100
+
++    wire i_bge = sbtype& Funct3[2] & ~Funct3[1] & Funct3[0];// bge 101
+
++    wire i_bltu = sbtype& Funct3[2] & Funct3[1] & ~Funct3[0];// bltu 110
+
++    wire i_bgeu = sbtype& Funct3[2] & Funct3[1] & Funct3[0];// bgeu 111
+
++
+
++  // j format 1101111
+
++    wire i_jal  = Op[6]& Op[5]&~Op[4]& Op[3]& Op[2]& Op[1]& Op[0];  // jal 1101111
+
++    // jalr 1100111 000
+
++    wire i_jalr = Op[6] & Op[5] & ~Op[4] & ~Op[3] & Op[2] & Op[1] & Op[0] & ~Funct3[2] & ~Funct3[1] & ~Funct3[0];
+
++
+
+   // generate control signals
+
+-  assign RegWrite   = rtype | itype_r | LUI | itype_l; // register write
+
+-  assign MemWrite   = stype;                // memory write
+
+-  assign MemRead    = itype_l;              // memory read
+
+-  assign ALUSrc     = itype_r | stype | LUI | itype_l;   // ALU B is from instruction immediate
+
++  assign RegWrite   = rtype | itype_r | LUI | itype_l | i_jal | i_jalr; // register write
+
++  assign MemWrite   = stype;                           // memory write
+
++  assign MemRead    = itype_l;                        // memory read
+
++  assign ALUSrc     = itype_r | LUI | itype_l | stype | i_jalr | i_jal; // ALU B is from instruction immediate
+
+ 
+
+   // signed extension
+
+   // EXT_CTRL_ITYPE_SHAMT 6'b100000
+
+@@ -59,41 +85,55 @@
+   // EXT_CTRL_BTYPE	      6'b000100
+
+   // EXT_CTRL_UTYPE	      6'b000010
+
+   // EXT_CTRL_JTYPE	      6'b000001
+
+-  assign EXTOp[5]    = 0;
+
+-  assign EXTOp[4]    = i_addi | itype_l;
+
++  assign EXTOp[5]    = i_slli | i_srai | i_srli;
+
++  assign EXTOp[4]    = i_addi | itype_l | i_andi | i_slti | i_sltui | i_ori | i_xori | i_jalr;
+
+   assign EXTOp[3]    = stype; 
+
+-  assign EXTOp[2]    = 0; 
+
++  assign EXTOp[2]    = sbtype; 
+
+   assign EXTOp[1]    = LUI;
+
+-  assign EXTOp[0]    = 0;         
+
+-    
+
++  assign EXTOp[0]    = i_jal;        
+
++  
+
+   // WDSel_FromALU 2'b00
+
+   // WDSel_FromMEM 2'b01
+
+   // WDSel_FromPC  2'b10 
+
+-    assign WDSel[1] = 0;
+
++    assign WDSel[1] = i_jal | i_jalr;
+
+     assign WDSel[0] = itype_l;
+
+ 
+
+-// NPC_PLUS4      5'b00000
+
+-// NPC_BRANCH     5'b00001
+
+-// NPC_JUMP       5'b00010
+
+-// NPC_JALR       5'b00100
+
+-    assign NPCOp[2] = 0;
+
+-    assign NPCOp[1] = 0;
+
+-    assign NPCOp[0] = 0;
+
++  // NPC_PLUS4   3'b000
+
++  // NPC_BRANCH  3'b001
+
++  // NPC_JUMP    3'b010
+
++  // NPC_JALR	   3'b100
+
++    assign NPCOp[4] = 0;
+
++    assign NPCOp[3] = 0;
+
++    assign NPCOp[2] = i_jalr;
+
++    assign NPCOp[1] = i_jal;
+
++    assign NPCOp[0] = sbtype;
+
+ 
+
+-// ALUOp_nop 5'b00000
+
+-// ALUOp_lui 5'b00001
+
+-// ALUOp_add 5'b00011
+
+-// ALUOp_sub 5'b00100
+
+-// ALUOp_xor 5'b01100
+
+-// ALUOp_or 5'b01101
+
+-// ALUOp_and 5'b01110
+
+-// ALUOp_sll 5'b01111
+
+-// ALUOp_srl 5'b10000
+
+-// ALUOp_sra 5'b10001
+
+-    assign ALUOp[4] = i_srl | i_sra;
+
+-    assign ALUOp[3] = i_and | i_or | i_sll | i_xor;
+
+-    assign ALUOp[2] = i_and | i_or | i_sub | i_sll | i_xor;
+
+-    assign ALUOp[1] = i_addi | i_add | i_and | i_sll | itype_l | stype ;
+
+-	  assign ALUOp[0] = i_addi | i_add | i_or | LUI | i_sll | i_sra | itype_l | stype ;
+
+-	
+
+-endmodule
+
++// `define ALUOp_nop 5'b00000
+
++// `define ALUOp_lui 5'b00001
+
++// `define ALUOp_auipc 5'b00010
+
++// `define ALUOp_add 5'b00011
+
++// `define ALUOp_sub 5'b00100
+
++// `define ALUOp_bne 5'b00101
+
++// `define ALUOp_blt 5'b00110
+
++// `define ALUOp_bge 5'b00111
+
++// `define ALUOp_bltu 5'b01000
+
++// `define ALUOp_bgeu 5'b01001
+
++// `define ALUOp_slt 5'b01010
+
++// `define ALUOp_sltu 5'b01011
+
++// `define ALUOp_xor 5'b01100
+
++// `define ALUOp_or 5'b01101
+
++// `define ALUOp_and 5'b01110
+
++// `define ALUOp_sll 5'b01111
+
++// `define ALUOp_srl 5'b10000
+
++// `define ALUOp_sra 5'b10001
+
++// `define ALUOp_beq 5'b10100
+
++// `define ALUOp_jal 5'b11000
+
++// `define ALUOp_jalr 5'b11011
+
++
+
++    assign ALUOp[4] = i_srl | i_sra | i_srli | i_srai | i_beq | i_jal | i_jalr;
+
++    assign ALUOp[3] = i_and | i_andi | i_or | i_ori | i_sll| i_slli | i_xor | i_xori | i_slt | i_sltu | i_slti | i_sltui | i_bltu | i_bgeu | i_jal | i_jalr;
+
++    assign ALUOp[2] = i_and | i_andi| i_or | i_ori | i_sub | i_beq | i_sll | i_slli | i_xor | i_xori | i_beq | i_bne | i_blt | i_bge;
+
++    assign ALUOp[1] = i_addi | i_add | i_and | i_andi | i_sll | i_slli | itype_l | stype | i_slt | i_sltu | i_slti | i_sltui | i_jalr | i_blt | i_bge;
+
++	  assign ALUOp[0] = i_addi | i_add | i_or | i_ori | LUI | i_sll | i_slli | i_sra | i_srai | itype_l | stype | i_sltu | i_sltui | i_jalr | i_bne | i_bge | i_bgeu;
+
++
+
++endmodule
+
+--- a/pipeline/ctrl_encode_def.v
++++ b/pipeline/ctrl_encode_def.v
+@@ -45,6 +45,9 @@
+ `define ALUOp_sll 5'b01111
+
+ `define ALUOp_srl 5'b10000
+
+ `define ALUOp_sra 5'b10001
+
++`define ALUOp_beq 5'b10100
+
++`define ALUOp_jal 5'b11000
+
++`define ALUOp_jalr 5'b11011
+
+ 
+
+ `define dm_word 3'b000
+
+ `define dm_halfword 3'b001
+
+
+--- a/pipeline/dm.v
++++ b/pipeline/dm.v
+@@ -13,7 +13,7 @@
+    always @(posedge clk)
+
+       if (DMWr) begin
+
+           dmem[addr[8:2]] <= din;
+
+-          $write(" memaddr = %h, memdata = %h \n", addr[31:0], din);
+
++          if ($test$plusargs("TRACE")) $write(" memaddr = %h, memdata = %h \n", addr[31:0], din);
+
+       end
+
+    
+
+    //load
+
+
+--- a/pipeline/hazard_handler.v
++++ b/pipeline/hazard_handler.v
+@@ -0,0 +1,70 @@
++module Hazard_Detect(
+
++    input [4:0] IF_ID_rs1, IF_ID_rs2,  // IF/ID阶段的源寄存器
+
++    input [4:0] ID_EX_rd,              // ID/EX阶段的目的寄存器
+
++    input ID_EX_RegWrite,
+
++    input ID_EX_MemRead,               // ID/EX阶段是否为load
+
++    input IF_ID_Use_rs2,               // IF/ID指令是否在EX阶段使用rs2
+
++    output reg stall
+
++);
+
++
+
++always @(*) begin
+
++    stall = 1'b0;
+
++    // 只对真正的 load-use 冒险停顿
+
++    if (ID_EX_MemRead && ID_EX_RegWrite && (ID_EX_rd != 0) &&
+
++        ((ID_EX_rd == IF_ID_rs1) ||
+
++         (IF_ID_Use_rs2 && (ID_EX_rd == IF_ID_rs2)))) begin
+
++        stall = 1'b1;
+
++    end
+
++end
+
++
+
++endmodule
+
++
+
++module Forwarding(
+
++    input [4:0] ID_EX_rs1,    // ID/EX阶段的rs1
+
++    input [4:0] ID_EX_rs2,    // ID/EX阶段的rs2
+
++    input [4:0] EX_MEM_rs2,    // EX/MEM阶段的rs2（sw写内存的数据源寄存器）
+
++    input [4:0] EX_MEM_rd,    // EX/MEM阶段的rd
+
++    input [4:0] MEM_WB_rd,    // MEM/WB阶段的rd
+
++    input EX_MEM_RegWrite,    // EX/MEM阶段的寄存器写使能
+
++    input MEM_WB_RegWrite,    // MEM/WB阶段的寄存器写使能
+
++    output reg [1:0] ForwardA, // ALU输入A的前递选择
+
++    output reg [1:0] ForwardB,  // ALU输入B的前递选择
+
++    output reg ForwardMEM      // 写内存时源寄存器数据的转发（sw）
+
++);
+
++
+
++// ForwardA控制逻辑
+
++always @(*) begin
+
++    ForwardA = 2'b00; // 默认值：无前递
+
++    
+
++    // 优先级1：EX/MEM阶段前递（最近的计算结果）
+
++    if (EX_MEM_RegWrite && (EX_MEM_rd != 0) && (EX_MEM_rd == ID_EX_rs1)) begin
+
++        ForwardA = 2'b10; // EX/MEM -> EX
+
++    end 
+
++    // 优先级2：MEM/WB阶段前递（较早的结果）
+
++    else if (MEM_WB_RegWrite && (MEM_WB_rd != 0) && (MEM_WB_rd == ID_EX_rs1)) begin
+
++        ForwardA = 2'b01; // MEM/WB -> EX （此时需要一次stall）
+
++    end
+
++end
+
++
+
++// ForwardB控制逻辑
+
++always @(*) begin
+
++    ForwardB = 2'b00; // 默认值：无前递
+
++    
+
++    if (EX_MEM_RegWrite && (EX_MEM_rd != 0) && (EX_MEM_rd == ID_EX_rs2)) begin
+
++        ForwardB = 2'b10; 
+
++    end 
+
++    else if (MEM_WB_RegWrite && (MEM_WB_rd != 0) && (MEM_WB_rd == ID_EX_rs2)) begin
+
++        ForwardB = 2'b01;
+
++    end
+
++end
+
++
+
++// MEM/WB -> MEM：给store指令写内存的数据做旁路
+
++always @(*) begin
+
++    ForwardMEM = 1'b0;
+
++
+
++    if (MEM_WB_RegWrite && (MEM_WB_rd != 0) && (MEM_WB_rd == EX_MEM_rs2)) begin
+
++        ForwardMEM = 1'b1;
+
++    end
+
++end
+
++
+
++endmodule
+
+--- a/pipeline/pl_reg.v
++++ b/pipeline/pl_reg.v
+@@ -1,15 +1,17 @@
+ module pl_reg #(parameter WIDTH = 32)(
+
+-    input clk, rst, 
+
++    input clk, rst, flush, stall,
+
+     input [WIDTH-1:0] in,
+
+     output reg [WIDTH-1:0] out
+
+     );
+
+     
+
+     always@(posedge clk, posedge rst)
+
+       begin
+
+-          if(rst)
+
+-              out <= 0;
+
+-          else 
+
+-              out <= in;
+
++            if(rst)
+
++                out <= 0;
+
++            else if(flush)      // 冲刷流水线
+
++                out <= 0;
+
++            else if(!stall)     // 非阻塞则继续
+
++                out <= in;
+
+       end
+
+     
+
+ endmodule
+
+
+--- a/pipeline/plcomp_tb.v
++++ b/pipeline/plcomp_tb.v
+@@ -1,16 +1,61 @@
+ `timescale 1ns/1ns 
+
+ module plcomp_tb();
+
+   reg   clk, rstn;
+
+-  integer i=0;  //for debug
+
++  reg [1023:0] program_file;
+
++  integer cycle;
+
++  integer max_cycles;
+
++  integer program_words;
+
+ 
+
+   // instantiation of plcomp
+
+   plcomp plcomp(clk, rstn);
+
++
+
++  task print_summary;
+
++    begin
+
++      $display("");
+
++      $display("============ Pipeline CPU summary ============");
+
++      $display("program = %0s", program_file);
+
++      $display("cycles  = %0d", cycle);
+
++      $display("key registers:");
+
++      $display("x5  = %h   x6  = %h   x7  = %h   x8  = %h",
+
++               plcomp.U_PLCPU.U_RF.rf[5], plcomp.U_PLCPU.U_RF.rf[6],
+
++               plcomp.U_PLCPU.U_RF.rf[7], plcomp.U_PLCPU.U_RF.rf[8]);
+
++      $display("x9  = %h   x10 = %h   x18 = %h   x19 = %h",
+
++               plcomp.U_PLCPU.U_RF.rf[9], plcomp.U_PLCPU.U_RF.rf[10],
+
++               plcomp.U_PLCPU.U_RF.rf[18], plcomp.U_PLCPU.U_RF.rf[19]);
+
++      $display("x20 = %h   x21 = %h   x22 = %h   x23 = %h",
+
++               plcomp.U_PLCPU.U_RF.rf[20], plcomp.U_PLCPU.U_RF.rf[21],
+
++               plcomp.U_PLCPU.U_RF.rf[22], plcomp.U_PLCPU.U_RF.rf[23]);
+
++      $display("x25 = %h   x26 = %h   x27 = %h   x28 = %h   x29 = %h",
+
++               plcomp.U_PLCPU.U_RF.rf[25], plcomp.U_PLCPU.U_RF.rf[26],
+
++               plcomp.U_PLCPU.U_RF.rf[27], plcomp.U_PLCPU.U_RF.rf[28],
+
++               plcomp.U_PLCPU.U_RF.rf[29]);
+
++      $display("data memory:");
+
++      $display("mem[0x000] = %h   mem[0x004] = %h   mem[0x008] = %h",
+
++               plcomp.U_DM.dmem[0], plcomp.U_DM.dmem[1], plcomp.U_DM.dmem[2]);
+
++      $display("sort input  mem[0x180] = %h", plcomp.U_DM.dmem[96]);
+
++      $display("sort output mem[0x184] = %h", plcomp.U_DM.dmem[97]);
+
++      $display("==============================================");
+
++    end
+
++  endtask
+
+   
+
+   initial begin
+
+-    // input instructions for simulation
+
+-    $readmemh("rv32_pl_sim.dat", plcomp.U_imem.RAM); //( 21 ins-25cycles )
+
++    if (!$value$plusargs("PROGRAM=%s", program_file))
+
++      program_file = "Test_30_Instr.dat";
+
++    if (!$value$plusargs("MAX_CYCLES=%d", max_cycles))
+
++      max_cycles = 800;
+
++
+
++    $display("[PL] load program: %0s", program_file);
+
++    if ($value$plusargs("PROGRAM_WORDS=%d", program_words))
+
++      $readmemh(program_file, plcomp.U_imem.RAM, 0, program_words - 1);
+
++    else
+
++      $readmemh(program_file, plcomp.U_imem.RAM);
+
++    if ($test$plusargs("DETAIL")) begin
+
++      $display("cycle | IF_PC    | IF_instr | st fl FA FB | MEM w/r DM_addr  DM_wdata DM_rdata | WB we rd  data");
+
++      $display("------+----------+----------+-------------+-------------------------------------+----------------");
+
++    end
+
+     clk = 0;
+
+     rstn = 1;
+
++    cycle = 0;
+
+     #50 ;
+
+     rstn = 0;
+
+   end
+
+@@ -19,10 +64,40 @@
+     #(5) clk = ~clk;
+
+   end
+
+ 
+
+-  always @(posedge clk) begin   //for debug
+
+-       i=i+1;
+
+-       if (clk) $write("\n cycle=%d, IF_PC=%h, IF_ins=%h, ", i, plcomp.PC, plcomp.instr );
+
+-       if (plcomp.U_PLCPU.U_RF.RFWr && plcomp.U_PLCPU.U_RF.A3) $write("x%d = %h  ", plcomp.U_PLCPU.U_RF.A3, plcomp.U_PLCPU.U_RF.WD) ;
+
++  always @(posedge clk) begin
+
++    if (!rstn) begin
+
++      cycle = cycle + 1;
+
++      if ($test$plusargs("DETAIL")) begin
+
++        $display("%5d | %h | %h | %b  %b  %b %b |  %b/%b  %h %h %h |  %b  x%02d %h",
+
++                 cycle,
+
++                 plcomp.PC,
+
++                 plcomp.instr,
+
++                 plcomp.U_PLCPU.stall,
+
++                 plcomp.U_PLCPU.flush,
+
++                 plcomp.U_PLCPU.ForwardA,
+
++                 plcomp.U_PLCPU.ForwardB,
+
++                 plcomp.MemWrite,
+
++                 plcomp.MemRead,
+
++                 plcomp.dm_addr,
+
++                 plcomp.dm_din,
+
++                 plcomp.dm_dout,
+
++                 plcomp.U_PLCPU.WB_RegWrite,
+
++                 plcomp.U_PLCPU.WB_rd,
+
++                 plcomp.U_PLCPU.WD);
+
++      end
+
++      if ($test$plusargs("TRACE")) begin
+
++        $write("\n cycle=%d, IF_PC=%h, IF_ins=%h, ", cycle, plcomp.PC, plcomp.instr);
+
++        if (plcomp.U_PLCPU.U_RF.RFWr && plcomp.U_PLCPU.U_RF.A3)
+
++          $write("x%d = %h  ", plcomp.U_PLCPU.U_RF.A3, plcomp.U_PLCPU.U_RF.WD);
+
++      end
+
++      if (cycle >= max_cycles) begin
+
++        if ($test$plusargs("DETAIL"))
+
++          $display("[PL] finish after %0d cycles", cycle);
+
++        else
+
++          print_summary();
+
++        $finish;
+
++      end
+
++    end
+
+   end
+
+       
+
+ endmodule
+
